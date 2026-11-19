@@ -105,7 +105,17 @@
   /* eoc + cartoon */
   .surface-block { background:var(--surface); border:2px solid var(--border); border-radius:8px; padding:1.35rem; margin-bottom:1.5rem; }
   .surface-block:last-child { margin-bottom:0; }
-  .qstem { font-size:0.94rem; line-height:1.8; margin-bottom:0.9rem; font-weight:500; }
+  .ccer { border:1.5px solid var(--border); border-radius:9px; margin-top:1.1rem; background:var(--bg); padding:0.9rem 1.1rem 0.6rem; }
+.ccer-pre { margin:0 0 1rem; }
+.ccer-head { font-size:0.73rem; font-weight:700; text-transform:uppercase; letter-spacing:0.09em; color:var(--text-2); margin-bottom:0.6rem; }
+.ccer-row { display:flex; gap:0.75rem; align-items:flex-start; padding:0.45rem 0; border-top:1px solid var(--border); }
+.ccer-row:first-of-type { border-top:none; }
+.ccer-row .step-letter { flex:0 0 26px; }
+.ccer-row .step-letter.given { background:var(--accent); }
+.ccer-txt { font-size:0.86rem; line-height:1.55; color:var(--text); }
+.ccer-txt b { font-size:0.73rem; text-transform:uppercase; letter-spacing:0.09em; display:block; margin-bottom:0.1rem; color:var(--text-2); }
+.ccer-txt i { color:var(--text-2); font-style:normal; font-size:0.8rem; }
+.qstem { font-size:0.94rem; line-height:1.8; margin-bottom:0.9rem; font-weight:500; }
   .opts { display:flex; flex-direction:column; gap:0.55rem; }
   .opt { padding:0.7rem 0.9rem; border-radius:5px; background:var(--bg); border:1px solid var(--border); font-size:0.84rem; }
   .reveal-btn { background:var(--navy); color:#fff; border:none; border-radius:5px; padding:0.7rem 1.35rem; font-weight:600; font-size:0.8rem; cursor:pointer; margin-top:1rem; }
@@ -839,6 +849,7 @@ html[data-sec="eoc"] .dm-step[data-when="eoc"], html[data-sec="cart"] .dm-step[d
     <div data-sec="eoc" class="surface-block">
       <div class="eyebrow" style="margin-bottom:0.5rem">EOC Practice Question</div>
       <p class="qstem">What was the primary goal of President Lyndon B. Johnson's Great Society programs?</p>
+      <div class="ccer ccer-pre"><div class="ccer-head">Make the argument</div><div class="ccer-row"><div class="step-letter given">C</div><div class="ccer-txt"><b>Context</b>Lyndon Johnson became president in November 1963, after President Kennedy was assassinated.</div></div><div class="ccer-row"><div class="step-letter given">C</div><div class="ccer-txt"><b>Claim</b>Pick the answer you will defend.</div></div><div class="ccer-row"><div class="step-letter">E</div><div class="ccer-txt"><b>Evidence</b>Prove one of the wrong answers wrong.</div></div><div class="ccer-row"><div class="step-letter">R</div><div class="ccer-txt"><b>Reasoning</b>Why is your answer better than the next-best one? Then check.</div></div></div>
       <div class="opts"><div class="opt">A. To make existing federal programs run more efficiently without creating new ones</div><div class="opt">B. To eliminate poverty and expand opportunity through new federal programs in healthcare, education, and housing</div><div class="opt">C. To replace civil rights legislation with anti-poverty programs</div><div class="opt">D. To shift responsibility for fighting poverty from government to private charities</div></div>
       <button type="button" class="reveal-btn" data-reveal="eoc-greatsociety">Reveal Answer</button>
       <div class="answer" id="eoc-greatsociety" hidden>
@@ -924,6 +935,7 @@ html[data-sec="eoc"] .dm-step[data-when="eoc"], html[data-sec="cart"] .dm-step[d
       </div>
       <button type="button" class="reveal-btn" data-reveal="cart-greatsociety">Reveal Analysis</button>
       <div class="answer" id="cart-greatsociety" hidden><strong>What is happening in the comic:</strong> Johnson is drawn as &quot;Super LBJ,&quot; a caped superhero whose powers have been drained by mysterious &quot;strange metal,&quot; leaving him helpless and unable to even call for help, positioned right next to a map tracking the war in Vietnam.<br><br><strong>Connection to the Great Society's limits:</strong> By 1966, the costs of the escalating Vietnam War were competing directly with Great Society funding for federal dollars and political attention. Casting Johnson as a superhero whose powers get sapped is a satirical way of saying his ambitious domestic agenda was being drained of strength by the war, even though on paper he still held the same presidential authority.<br><br><strong>Why satire chose superheroes:</strong> Superhero comics were enormously popular in the mid-1960s, and framing Johnson as a superhero let this satirist play on the gap between the Great Society's genuinely heroic-sounding goals, ending poverty, guaranteeing healthcare, expanding civil rights, and the much messier reality of a president whose power was constrained by war spending, Congress, and competing national priorities.<br><br></div>
+      <div class="ccer"><div class="ccer-head">Go deeper: make the argument</div><div class="ccer-row"><div class="step-letter given">C</div><div class="ccer-txt"><b>Context</b>In 1964, President Johnson declared a “War on Poverty.” By 1966, he was also sending more and more troops to Vietnam.</div></div><div class="ccer-row"><div class="step-letter given">C</div><div class="ccer-txt"><b>Claim</b>The Vietnam War, more than its own flaws, is what limited the Great Society. <i>Agree, disagree, or fix it.</i></div></div><div class="ccer-row"><div class="step-letter">E</div><div class="ccer-txt"><b>Evidence</b>Point to one detail in the image. Then give 2&ndash;3 details from the lesson.</div></div><div class="ccer-row"><div class="step-letter">R</div><div class="ccer-txt"><b>Reasoning</b>How does your evidence prove your answer?</div></div></div>
     </div>
     <div class="dm-steps">
       <div class="dm-step" data-when="act">
@@ -1001,6 +1013,7 @@ html[data-sec="eoc"] .dm-step[data-when="eoc"], html[data-sec="cart"] .dm-step[d
     <div data-sec="eoc" class="surface-block">
       <div class="eyebrow" style="margin-bottom:0.5rem">EOC Practice Question</div>
       <p class="qstem">What was the strategic value of nonviolent protests like sit-ins and freedom rides?</p>
+      <div class="ccer ccer-pre"><div class="ccer-head">Make the argument</div><div class="ccer-row"><div class="step-letter given">C</div><div class="ccer-txt"><b>Context</b>In 1960, four Black college students sat down at a whites-only lunch counter in Greensboro, North Carolina.</div></div><div class="ccer-row"><div class="step-letter given">C</div><div class="ccer-txt"><b>Claim</b>Pick the answer you will defend.</div></div><div class="ccer-row"><div class="step-letter">E</div><div class="ccer-txt"><b>Evidence</b>Prove one of the wrong answers wrong.</div></div><div class="ccer-row"><div class="step-letter">R</div><div class="ccer-txt"><b>Reasoning</b>Why is your answer better than the next-best one? Then check.</div></div></div>
       <div class="opts"><div class="opt">A. They provoked violence that justified harsh government response</div><div class="opt">B. They were ineffective because they didn't use force</div><div class="opt">C. They exposed injustice by contrasting peaceful activists with violent opposition</div><div class="opt">D. They had no connection to achieving civil rights goals</div></div>
       <button type="button" class="reveal-btn" data-reveal="eoc-movement">Reveal Answer</button>
       <div class="answer" id="eoc-movement" hidden>
@@ -1086,6 +1099,7 @@ html[data-sec="eoc"] .dm-step[data-when="eoc"], html[data-sec="cart"] .dm-step[d
       </div>
       <button type="button" class="reveal-btn" data-reveal="cart-movement">Reveal Analysis</button>
       <div class="answer" id="cart-movement" hidden><strong>What is happening in the photograph:</strong> An estimated 200,000 to 300,000 people fill the National Mall on August 28, 1963, stretching from the Lincoln Memorial past the Reflecting Pool toward the Washington Monument, gathered for the March on Washington for Jobs and Freedom.<br><br><strong>Connection to protest strategy:</strong> The organizers of the march, including A. Philip Randolph and Bayard Rustin, understood that sheer numbers were themselves a form of political pressure. A massive, peaceful, disciplined crowd of this size, shown to the entire country on television and in newspapers, made the movement's demands impossible for the federal government to dismiss as the concerns of a small minority.<br><br><strong>Why the wide view matters as evidence:</strong> A close-up of any single speaker, even Dr. King, can only show one moment and one person. This aerial view lets viewers, then and now, actually count and comprehend the scale of public support for civil rights, turning an abstract claim about a movement into something you can see and estimate with your own eyes.<br><br></div>
+      <div class="ccer"><div class="ccer-head">Go deeper: make the argument</div><div class="ccer-row"><div class="step-letter given">C</div><div class="ccer-txt"><b>Context</b>On August 28, 1963, about 250,000 people marched in Washington for jobs and freedom.</div></div><div class="ccer-row"><div class="step-letter given">C</div><div class="ccer-txt"><b>Claim</b>Mass marches did more for civil rights than court cases did. <i>Agree, disagree, or fix it.</i></div></div><div class="ccer-row"><div class="step-letter">E</div><div class="ccer-txt"><b>Evidence</b>Point to one detail in the image. Then give 2&ndash;3 details from the lesson.</div></div><div class="ccer-row"><div class="step-letter">R</div><div class="ccer-txt"><b>Reasoning</b>How does your evidence prove your answer?</div></div></div>
     </div>
     <div class="dm-steps">
       <div class="dm-step" data-when="act">
@@ -1184,6 +1198,7 @@ html[data-sec="eoc"] .dm-step[data-when="eoc"], html[data-sec="cart"] .dm-step[d
     <div data-sec="eoc" class="surface-block">
       <div class="eyebrow" style="margin-bottom:0.5rem">EOC Practice Question</div>
       <p class="qstem">How did the Civil Rights Act of 1964 and Voting Rights Act of 1965 change American law?</p>
+      <div class="ccer ccer-pre"><div class="ccer-head">Make the argument</div><div class="ccer-row"><div class="step-letter given">C</div><div class="ccer-txt"><b>Context</b>In 1963, Jim Crow laws still kept public places segregated across the South.</div></div><div class="ccer-row"><div class="step-letter given">C</div><div class="ccer-txt"><b>Claim</b>Pick the answer you will defend.</div></div><div class="ccer-row"><div class="step-letter">E</div><div class="ccer-txt"><b>Evidence</b>Prove one of the wrong answers wrong.</div></div><div class="ccer-row"><div class="step-letter">R</div><div class="ccer-txt"><b>Reasoning</b>Why is your answer better than the next-best one? Then check.</div></div></div>
       <div class="opts"><div class="opt">A. They created new federal enforcement of civil rights and voting protections</div><div class="opt">B. They left everything unchanged</div><div class="opt">C. They gave states complete control over voting rights</div><div class="opt">D. They eliminated all discrimination immediately</div></div>
       <button type="button" class="reveal-btn" data-reveal="eoc-courts">Reveal Answer</button>
       <div class="answer" id="eoc-courts" hidden>
@@ -1269,6 +1284,7 @@ html[data-sec="eoc"] .dm-step[data-when="eoc"], html[data-sec="cart"] .dm-step[d
       </div>
       <button type="button" class="reveal-btn" data-reveal="cart-courts">Reveal Analysis</button>
       <div class="answer" id="cart-courts" hidden><strong>What is happening in the photograph:</strong> Soldiers from the U.S. Army's 101st Airborne Division, armed with rifles and bayonets, walk alongside Black students as they head into Central High School, physically shielding them from the hostile crowds that had gathered to block integration.<br><br><strong>Connection to the courts and their limits:</strong> The Supreme Court ruled in 1954 that segregated schools were unconstitutional, but a court ruling has no army of its own. When Arkansas Governor Orval Faubus used the state National Guard to block nine Black students from entering Central High in 1957, President Eisenhower had to federalize the Guard and send in active-duty soldiers just to make the Court's ruling a reality in one single school.<br><br><strong>Why this matters for understanding the courts expanding rights:</strong> This photograph is a reminder that a legal victory and a lived reality are not the same thing. Brown v. Board changed the law in 1954, but it took federal troops, ongoing political pressure, and years of further legal and legislative action for that changed law to actually reach students walking into a classroom.<br><br></div>
+      <div class="ccer"><div class="ccer-head">Go deeper: make the argument</div><div class="ccer-row"><div class="step-letter given">C</div><div class="ccer-txt"><b>Context</b>In 1954, in Brown v. Board of Education, the Supreme Court ruled that segregated public schools were unconstitutional.</div></div><div class="ccer-row"><div class="step-letter given">C</div><div class="ccer-txt"><b>Claim</b>The Little Rock Nine did more to end school segregation than the Supreme Court did. <i>Agree, disagree, or fix it.</i></div></div><div class="ccer-row"><div class="step-letter">E</div><div class="ccer-txt"><b>Evidence</b>Point to one detail in the image. Then give 2&ndash;3 details from the lesson.</div></div><div class="ccer-row"><div class="step-letter">R</div><div class="ccer-txt"><b>Reasoning</b>How does your evidence prove your answer?</div></div></div>
     </div>
     <div class="dm-steps">
       <div class="dm-step" data-when="act">
@@ -1678,6 +1694,8 @@ window.DBA_MYTHS = {"myths": {"m1": {"claim": "“Rosa Parks refused to give up 
   const CHOICES = [['fact','Fact'],['myth','Myth'],['part','Partly true']];
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
+  const MYTH_CTX = {"m1": "In 1955, Montgomery, Alabama, made Black riders give up their bus seats to white riders when the driver told them to.", "m3": "In 1964 and 1965, Congress passed the most important civil rights laws since Reconstruction.", "alt": "In May 1954, the Supreme Court decided Brown v. Board of Education."};
+  function mythCcer(id) { return `<div class="ccer ccer-pre"><div class="ccer-head">Make the argument</div><div class="ccer-row"><div class="step-letter given">C</div><div class="ccer-txt"><b>Context</b>${MYTH_CTX[id] || ""}</div></div><div class="ccer-row"><div class="step-letter given">C</div><div class="ccer-txt"><b>Claim</b>The statement above. Is it a fact, a myth, or partly true?</div></div><div class="ccer-row"><div class="step-letter">E</div><div class="ccer-txt"><b>Evidence</b>Give 2&ndash;3 details from the lesson that prove your call. Then tap.</div></div><div class="ccer-row"><div class="step-letter">R</div><div class="ccer-txt"><b>Reasoning</b>Why do so many people believe this?</div></div></div>`; }
   function renderMyth(el, d) {
     const pick = el.dataset.pick || '';
     const right = pick === d.answer;
@@ -1697,7 +1715,7 @@ window.DBA_MYTHS = {"myths": {"m1": {"claim": "“Rosa Parks refused to give up 
     el.innerHTML = `
       <div class="myth-eyebrow">Myth or fact?</div>
       <p class="myth-claim">${esc(d.claim)}</p>
-      <p class="myth-help">Lots of people believe this. Make your call first, then check the evidence.</p>
+      ${mythCcer(el.dataset.myth)}
       <div class="myth-choices" role="group" aria-label="Myth or fact choices">${btns}</div>
       <div aria-live="polite">${reveal}</div>`;
     el.querySelectorAll('.myth-choice').forEach((b) => b.onclick = () => { el.dataset.pick = b.dataset.k; renderMyth(el, d); el.querySelector(`.myth-choice[data-k="${b.dataset.k}"]`).focus(); });

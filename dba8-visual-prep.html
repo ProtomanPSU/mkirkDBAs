@@ -105,7 +105,17 @@
   /* eoc + cartoon */
   .surface-block { background:var(--surface); border:2px solid var(--border); border-radius:8px; padding:1.35rem; margin-bottom:1.5rem; }
   .surface-block:last-child { margin-bottom:0; }
-  .qstem { font-size:0.94rem; line-height:1.8; margin-bottom:0.9rem; font-weight:500; }
+  .ccer { border:1.5px solid var(--border); border-radius:9px; margin-top:1.1rem; background:var(--bg); padding:0.9rem 1.1rem 0.6rem; }
+.ccer-pre { margin:0 0 1rem; }
+.ccer-head { font-size:0.73rem; font-weight:700; text-transform:uppercase; letter-spacing:0.09em; color:var(--text-2); margin-bottom:0.6rem; }
+.ccer-row { display:flex; gap:0.75rem; align-items:flex-start; padding:0.45rem 0; border-top:1px solid var(--border); }
+.ccer-row:first-of-type { border-top:none; }
+.ccer-row .step-letter { flex:0 0 26px; }
+.ccer-row .step-letter.given { background:var(--accent); }
+.ccer-txt { font-size:0.86rem; line-height:1.55; color:var(--text); }
+.ccer-txt b { font-size:0.73rem; text-transform:uppercase; letter-spacing:0.09em; display:block; margin-bottom:0.1rem; color:var(--text-2); }
+.ccer-txt i { color:var(--text-2); font-style:normal; font-size:0.8rem; }
+.qstem { font-size:0.94rem; line-height:1.8; margin-bottom:0.9rem; font-weight:500; }
   .opts { display:flex; flex-direction:column; gap:0.55rem; }
   .opt { padding:0.7rem 0.9rem; border-radius:5px; background:var(--bg); border:1px solid var(--border); font-size:0.84rem; }
   .reveal-btn { background:var(--navy); color:#fff; border:none; border-radius:5px; padding:0.7rem 1.35rem; font-weight:600; font-size:0.8rem; cursor:pointer; margin-top:1rem; }
@@ -842,6 +852,7 @@ html[data-sec="eoc"] .dm-step[data-when="eoc"], html[data-sec="cart"] .dm-step[d
     <div data-sec="eoc" class="surface-block">
       <div class="eyebrow" style="margin-bottom:0.5rem">EOC Practice Question</div>
       <p class="qstem">What was intended to result from Reaganomics policies?</p>
+      <div class="ccer ccer-pre"><div class="ccer-head">Make the argument</div><div class="ccer-row"><div class="step-letter given">C</div><div class="ccer-txt"><b>Context</b>When Reagan took office in 1981, both inflation and unemployment were high.</div></div><div class="ccer-row"><div class="step-letter given">C</div><div class="ccer-txt"><b>Claim</b>Pick the answer you will defend.</div></div><div class="ccer-row"><div class="step-letter">E</div><div class="ccer-txt"><b>Evidence</b>Prove one of the wrong answers wrong.</div></div><div class="ccer-row"><div class="step-letter">R</div><div class="ccer-txt"><b>Reasoning</b>Why is your answer better than the next-best one? Then check.</div></div></div>
       <div class="opts"><div class="opt">A. More government spending on social programs</div><div class="opt">B. Tax cuts and deregulation that would stimulate economic growth and reduce inflation</div><div class="opt">C. A stronger labor movement</div><div class="opt">D. Increased government control of business</div></div>
       <button type="button" class="reveal-btn" data-reveal="eoc-reagan">Reveal Answer</button>
       <div class="answer" id="eoc-reagan" hidden>
@@ -927,6 +938,7 @@ html[data-sec="eoc"] .dm-step[data-when="eoc"], html[data-sec="cart"] .dm-step[d
       </div>
       <button type="button" class="reveal-btn" data-reveal="cart-reagan">Reveal Analysis</button>
       <div class="answer" id="cart-reagan" hidden><strong>What is happening in the cartoon:</strong> Reagan and an aide ride comfortably in a limousine, glancing out the window at homeless people sleeping on a steam grate for warmth, while making a callous remark implying homelessness is a lifestyle choice.<br><br><strong>Connection to Reaganomics:</strong> Reagan's budget cuts reduced federal spending on housing assistance, mental health services, and other social programs as part of the broader effort to shrink domestic spending and cut taxes. Critics like Herblock argued that these cuts directly worsened homelessness and poverty even as the wealthy benefited from lower tax rates, the exact tradeoff supporters of trickle-down economics insisted would not happen.<br><br><strong>Why the sarcastic title matters:</strong> By putting an absurd, blame-the-victim line in quotation marks as the title, Herblock is not reporting an actual Reagan quote but mocking a mindset he saw reflected in the administration's policies, that poverty results from personal choices rather than structural cuts to the safety net. The sarcasm is the argument.<br><br></div>
+      <div class="ccer"><div class="ccer-head">Go deeper: make the argument</div><div class="ccer-row"><div class="step-letter given">C</div><div class="ccer-txt"><b>Context</b>In 1981, President Reagan cut income tax rates and began cutting spending on many domestic programs.</div></div><div class="ccer-row"><div class="step-letter given">C</div><div class="ccer-txt"><b>Claim</b>Reaganomics helped more Americans than it hurt. <i>Agree, disagree, or fix it.</i></div></div><div class="ccer-row"><div class="step-letter">E</div><div class="ccer-txt"><b>Evidence</b>Point to one detail in the image. Then give 2&ndash;3 details from the lesson.</div></div><div class="ccer-row"><div class="step-letter">R</div><div class="ccer-txt"><b>Reasoning</b>How does your evidence prove your answer?</div></div></div>
     </div>
     <div class="dm-steps">
       <div class="dm-step" data-when="act">
@@ -1005,6 +1017,7 @@ html[data-sec="eoc"] .dm-step[data-when="eoc"], html[data-sec="cart"] .dm-step[d
     <div data-sec="eoc" class="surface-block">
       <div class="eyebrow" style="margin-bottom:0.5rem">EOC Practice Question</div>
       <p class="qstem">After September 11, 2001, which response to terrorism most strained civil liberties?</p>
+      <div class="ccer ccer-pre"><div class="ccer-head">Make the argument</div><div class="ccer-row"><div class="step-letter given">C</div><div class="ccer-txt"><b>Context</b>After 9/11, the government created new agencies and new powers to prevent another attack.</div></div><div class="ccer-row"><div class="step-letter given">C</div><div class="ccer-txt"><b>Claim</b>Pick the answer you will defend.</div></div><div class="ccer-row"><div class="step-letter">E</div><div class="ccer-txt"><b>Evidence</b>Prove one of the wrong answers wrong.</div></div><div class="ccer-row"><div class="step-letter">R</div><div class="ccer-txt"><b>Reasoning</b>Why is your answer better than the next-best one? Then check.</div></div></div>
       <div class="opts"><div class="opt">A. Increased airport security screening</div><div class="opt">B. The Patriot Act, which allowed increased government surveillance and detention of suspects without traditional due process protections</div><div class="opt">C. Enhanced training for police officers</div><div class="opt">D. Requiring passports for international travel</div></div>
       <button type="button" class="reveal-btn" data-reveal="eoc-terror">Reveal Answer</button>
       <div class="answer" id="eoc-terror" hidden>
@@ -1090,6 +1103,7 @@ html[data-sec="eoc"] .dm-step[data-when="eoc"], html[data-sec="cart"] .dm-step[d
       </div>
       <button type="button" class="reveal-btn" data-reveal="cart-terror">Reveal Analysis</button>
       <div class="answer" id="cart-terror" hidden><strong>What is happening in the photograph:</strong> President Bush, standing atop the wreckage with a retired New York City firefighter, uses a bullhorn to address the rescue workers still searching the site. When someone shouted &quot;I can't hear you,&quot; Bush responded, &quot;I can hear you. The rest of the world hears you. And the people who knocked these buildings down will hear all of us soon,&quot; a moment that produced spontaneous chants from the crowd.<br><br><strong>Connection to the response that followed:</strong> This moment captured the raw unity and resolve that defined the days immediately after 9/11, but that same resolve was quickly channeled into major policy decisions: the Patriot Act's expanded surveillance powers, the creation of the Department of Homeland Security, and the invasions of Afghanistan and Iraq. The photograph represents the emotional starting point of choices that would reshape American security policy and civil liberties for decades.<br><br><strong>Why it matters for the &quot;safe without giving up what it stands for&quot; question:</strong> The unity in this image is genuine and understandable, but it also created the political conditions for a rapid, largely unopposed expansion of government power. Understanding why so few objected to measures like the Patriot Act in late 2001 requires understanding the intensity of the moment captured here.<br><br></div>
+      <div class="ccer"><div class="ccer-head">Go deeper: make the argument</div><div class="ccer-row"><div class="step-letter given">C</div><div class="ccer-txt"><b>Context</b>On September 11, 2001, al-Qaeda terrorists hijacked four planes and killed nearly 3,000 people.</div></div><div class="ccer-row"><div class="step-letter given">C</div><div class="ccer-txt"><b>Claim</b>After 9/11, the United States gave up too much freedom for security. <i>Agree, disagree, or fix it.</i></div></div><div class="ccer-row"><div class="step-letter">E</div><div class="ccer-txt"><b>Evidence</b>Point to one detail in the image. Then give 2&ndash;3 details from the lesson.</div></div><div class="ccer-row"><div class="step-letter">R</div><div class="ccer-txt"><b>Reasoning</b>How does your evidence prove your answer?</div></div></div>
     </div>
     <div class="dm-steps">
       <div class="dm-step" data-when="act">
@@ -1179,6 +1193,7 @@ html[data-sec="eoc"] .dm-step[data-when="eoc"], html[data-sec="cart"] .dm-step[d
     <div data-sec="eoc" class="surface-block">
       <div class="eyebrow" style="margin-bottom:0.5rem">EOC Practice Question</div>
       <p class="qstem">Which of the following best describes major challenges America has faced regarding environmental, social, and health issues since 1990?</p>
+      <div class="ccer ccer-pre"><div class="ccer-head">Make the argument</div><div class="ccer-row"><div class="step-letter given">C</div><div class="ccer-txt"><b>Context</b>Since 1990, the United States has changed fast, in its economy, its climate, and its health care.</div></div><div class="ccer-row"><div class="step-letter given">C</div><div class="ccer-txt"><b>Claim</b>Pick the answer you will defend.</div></div><div class="ccer-row"><div class="step-letter">E</div><div class="ccer-txt"><b>Evidence</b>Prove one of the wrong answers wrong.</div></div><div class="ccer-row"><div class="step-letter">R</div><div class="ccer-txt"><b>Reasoning</b>Why is your answer better than the next-best one? Then check.</div></div></div>
       <div class="opts"><div class="opt">A. Environmental regulation has worked so well that pollution and climate change are no longer major concerns</div><div class="opt">B. Environmental crises, widening social inequality, and health emergencies have all persisted, with government responses slow and uneven</div><div class="opt">C. Advances in medical technology have closed the health gaps between wealthy and poor communities</div><div class="opt">D. These problems were largely solved by the early 2000s and no longer shape American policy debates</div></div>
       <button type="button" class="reveal-btn" data-reveal="eoc-issues">Reveal Answer</button>
       <div class="answer" id="eoc-issues" hidden>
@@ -1264,6 +1279,7 @@ html[data-sec="eoc"] .dm-step[data-when="eoc"], html[data-sec="cart"] .dm-step[d
       </div>
       <button type="button" class="reveal-btn" data-reveal="cart-issues">Reveal Analysis</button>
       <div class="answer" id="cart-issues" hidden><strong>What is happening in the photograph:</strong> Nancy Reagan addresses an audience at a &quot;Just Say No&quot; event, part of a national campaign she championed encouraging children and teenagers to refuse drugs, built around prevention, peer pressure resistance, and youth outreach.<br><br><strong>Connection to the War on Drugs and mass incarceration:</strong> While &quot;Just Say No&quot; presented a friendly, prevention-focused public face, the same era saw Congress pass the Anti-Drug Abuse Acts of 1986 and 1988, which introduced mandatory minimum sentences, including a 100-to-1 sentencing disparity between crack and powder cocaine that disproportionately affected Black communities. The result was a dramatic rise in the U.S. prison population that continued for decades.<br><br><strong>Why the gap matters:</strong> This photograph represents the campaign most Americans remember, but it existed alongside a punitive legal shift that had far larger and longer-lasting effects, especially on incarceration rates and racial disparities in sentencing. Understanding the War on Drugs means holding both realities at once: a genuine public health message aimed at kids, and a criminal justice response that reshaped who ended up in American prisons.<br><br></div>
+      <div class="ccer"><div class="ccer-head">Go deeper: make the argument</div><div class="ccer-row"><div class="step-letter given">C</div><div class="ccer-txt"><b>Context</b>In the 1980s, the federal government stepped up the War on Drugs that President Nixon had launched in 1971.</div></div><div class="ccer-row"><div class="step-letter given">C</div><div class="ccer-txt"><b>Claim</b>The War on Drugs created more problems for American society than it solved. <i>Agree, disagree, or fix it.</i></div></div><div class="ccer-row"><div class="step-letter">E</div><div class="ccer-txt"><b>Evidence</b>Point to one detail in the image. Then give 2&ndash;3 details from the lesson.</div></div><div class="ccer-row"><div class="step-letter">R</div><div class="ccer-txt"><b>Reasoning</b>How does your evidence prove your answer?</div></div></div>
     </div>
     <div class="dm-steps">
       <div class="dm-step" data-when="act">
@@ -1673,6 +1689,8 @@ window.DBA_MYTHS = {"myths": {"m1": {"claim": "“The 1970s gas shortages happen
   const CHOICES = [['fact','Fact'],['myth','Myth'],['part','Partly true']];
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
+  const MYTH_CTX = {"m1": "In 1973 and again in 1979, Americans waited in long lines at gas stations.", "m3": "In his 1981 inaugural address, Reagan said that government was “the problem.”", "m4": "After 9/11, the United States invaded Afghanistan in 2001 and Iraq in 2003."};
+  function mythCcer(id) { return `<div class="ccer ccer-pre"><div class="ccer-head">Make the argument</div><div class="ccer-row"><div class="step-letter given">C</div><div class="ccer-txt"><b>Context</b>${MYTH_CTX[id] || ""}</div></div><div class="ccer-row"><div class="step-letter given">C</div><div class="ccer-txt"><b>Claim</b>The statement above. Is it a fact, a myth, or partly true?</div></div><div class="ccer-row"><div class="step-letter">E</div><div class="ccer-txt"><b>Evidence</b>Give 2&ndash;3 details from the lesson that prove your call. Then tap.</div></div><div class="ccer-row"><div class="step-letter">R</div><div class="ccer-txt"><b>Reasoning</b>Why do so many people believe this?</div></div></div>`; }
   function renderMyth(el, d) {
     const pick = el.dataset.pick || '';
     const right = pick === d.answer;
@@ -1692,7 +1710,7 @@ window.DBA_MYTHS = {"myths": {"m1": {"claim": "“The 1970s gas shortages happen
     el.innerHTML = `
       <div class="myth-eyebrow">Myth or fact?</div>
       <p class="myth-claim">${esc(d.claim)}</p>
-      <p class="myth-help">Lots of people believe this. Make your call first, then check the evidence.</p>
+      ${mythCcer(el.dataset.myth)}
       <div class="myth-choices" role="group" aria-label="Myth or fact choices">${btns}</div>
       <div aria-live="polite">${reveal}</div>`;
     el.querySelectorAll('.myth-choice').forEach((b) => b.onclick = () => { el.dataset.pick = b.dataset.k; renderMyth(el, d); el.querySelector(`.myth-choice[data-k="${b.dataset.k}"]`).focus(); });

@@ -105,7 +105,17 @@
   /* eoc + cartoon */
   .surface-block { background:var(--surface); border:2px solid var(--border); border-radius:8px; padding:1.35rem; margin-bottom:1.5rem; }
   .surface-block:last-child { margin-bottom:0; }
-  .qstem { font-size:0.94rem; line-height:1.8; margin-bottom:0.9rem; font-weight:500; }
+  .ccer { border:1.5px solid var(--border); border-radius:9px; margin-top:1.1rem; background:var(--bg); padding:0.9rem 1.1rem 0.6rem; }
+.ccer-pre { margin:0 0 1rem; }
+.ccer-head { font-size:0.73rem; font-weight:700; text-transform:uppercase; letter-spacing:0.09em; color:var(--text-2); margin-bottom:0.6rem; }
+.ccer-row { display:flex; gap:0.75rem; align-items:flex-start; padding:0.45rem 0; border-top:1px solid var(--border); }
+.ccer-row:first-of-type { border-top:none; }
+.ccer-row .step-letter { flex:0 0 26px; }
+.ccer-row .step-letter.given { background:var(--accent); }
+.ccer-txt { font-size:0.86rem; line-height:1.55; color:var(--text); }
+.ccer-txt b { font-size:0.73rem; text-transform:uppercase; letter-spacing:0.09em; display:block; margin-bottom:0.1rem; color:var(--text-2); }
+.ccer-txt i { color:var(--text-2); font-style:normal; font-size:0.8rem; }
+.qstem { font-size:0.94rem; line-height:1.8; margin-bottom:0.9rem; font-weight:500; }
   .opts { display:flex; flex-direction:column; gap:0.55rem; }
   .opt { padding:0.7rem 0.9rem; border-radius:5px; background:var(--bg); border:1px solid var(--border); font-size:0.84rem; }
   .reveal-btn { background:var(--navy); color:#fff; border:none; border-radius:5px; padding:0.7rem 1.35rem; font-weight:600; font-size:0.8rem; cursor:pointer; margin-top:1rem; }
@@ -842,6 +852,7 @@ html[data-sec="eoc"] .dm-step[data-when="eoc"], html[data-sec="cart"] .dm-step[d
     <div data-sec="eoc" class="surface-block">
       <div class="eyebrow" style="margin-bottom:0.5rem">EOC Practice Question</div>
       <p class="qstem">How did innovations like the Bessemer Process and assembly line transform American steel and factory production?</p>
+      <div class="ccer ccer-pre"><div class="ccer-head">Make the argument</div><div class="ccer-row"><div class="step-letter given">C</div><div class="ccer-txt"><b>Context</b>Between the Civil War and 1900, the United States became the world's leading industrial nation.</div></div><div class="ccer-row"><div class="step-letter given">C</div><div class="ccer-txt"><b>Claim</b>Pick the answer you will defend.</div></div><div class="ccer-row"><div class="step-letter">E</div><div class="ccer-txt"><b>Evidence</b>Prove one of the wrong answers wrong.</div></div><div class="ccer-row"><div class="step-letter">R</div><div class="ccer-txt"><b>Reasoning</b>Why is your answer better than the next-best one? Then check.</div></div></div>
       <div class="opts"><div class="opt">A. They slowed production because workers needed years of specialized training</div><div class="opt">B. They made mass production dramatically faster and cheaper, multiplying output of steel and manufactured goods</div><div class="opt">C. They eliminated the need for factories by returning production to small workshops</div><div class="opt">D. They were adopted only in Europe and had little effect on American industry</div></div>
       <button type="button" class="reveal-btn" data-reveal="eoc-factory">Reveal Answer</button>
       <div class="answer" id="eoc-factory" hidden>
@@ -927,6 +938,7 @@ html[data-sec="eoc"] .dm-step[data-when="eoc"], html[data-sec="cart"] .dm-step[d
       </div>
       <button type="button" class="reveal-btn" data-reveal="cart-factory">Reveal Analysis</button>
       <div class="answer" id="cart-factory" hidden><strong>What is happening in the cartoon:</strong> Morgan is drawn straining under the physical weight of the industries he controls, with labeled bundles for the railroad business and for the iron and steel business, while boats labeled &quot;Control&quot; appear in the background.<br><br><strong>Connection to steel and industrial production:</strong> By the early 1900s, financiers like Morgan did not just invest in steel companies, they combined and controlled them directly, most famously when Morgan financed the creation of U.S. Steel in 1901 by buying out Andrew Carnegie's company. This cartoon visualizes that concentration of ownership as a literal physical burden, suggesting the scale of control was almost too much for one man to carry.<br><br><strong>Why the sweat and strain matter:</strong> Cartoonists of this era often drew industrialists as either triumphant giants or overburdened figures depending on their point of view. Showing Morgan straining under the weight, rather than confidently striding, suggests this artist saw his consolidation of industry as precarious or excessive rather than simply impressive.<br><br></div>
+      <div class="ccer"><div class="ccer-head">Go deeper: make the argument</div><div class="ccer-row"><div class="step-letter given">C</div><div class="ccer-txt"><b>Context</b>In 1901, J.P. Morgan bought Andrew Carnegie's steel company and formed U.S. Steel, the first billion-dollar corporation.</div></div><div class="ccer-row"><div class="step-letter given">C</div><div class="ccer-txt"><b>Claim</b>Bankers like Morgan did more to build American industry than inventors and workers did. <i>Agree, disagree, or fix it.</i></div></div><div class="ccer-row"><div class="step-letter">E</div><div class="ccer-txt"><b>Evidence</b>Point to one detail in the image. Then give 2&ndash;3 details from the lesson.</div></div><div class="ccer-row"><div class="step-letter">R</div><div class="ccer-txt"><b>Reasoning</b>How does your evidence prove your answer?</div></div></div>
     </div>
     <div class="dm-steps">
       <div class="dm-step" data-when="act">
@@ -1005,6 +1017,7 @@ html[data-sec="eoc"] .dm-step[data-when="eoc"], html[data-sec="cart"] .dm-step[d
     <div data-sec="eoc" class="surface-block">
       <div class="eyebrow" style="margin-bottom:0.5rem">EOC Practice Question</div>
       <p class="qstem">What was the most significant way railroads transformed the American economy and settlement patterns?</p>
+      <div class="ccer ccer-pre"><div class="ccer-head">Make the argument</div><div class="ccer-row"><div class="step-letter given">C</div><div class="ccer-txt"><b>Context</b>In 1869, the first transcontinental railroad was completed at Promontory Summit, Utah.</div></div><div class="ccer-row"><div class="step-letter given">C</div><div class="ccer-txt"><b>Claim</b>Pick the answer you will defend.</div></div><div class="ccer-row"><div class="step-letter">E</div><div class="ccer-txt"><b>Evidence</b>Prove one of the wrong answers wrong.</div></div><div class="ccer-row"><div class="step-letter">R</div><div class="ccer-txt"><b>Reasoning</b>Why is your answer better than the next-best one? Then check.</div></div></div>
       <div class="opts"><div class="opt">A. They slowed western settlement, because shipping goods over long distances stayed too expensive for most families</div><div class="opt">B. They connected the country coast to coast, creating national markets and making western settlement practical</div><div class="opt">C. They were owned and run directly by the federal government, which set every shipping rate</div><div class="opt">D. They changed little, because canals and river transport remained the main way goods moved</div></div>
       <button type="button" class="reveal-btn" data-reveal="eoc-railroad">Reveal Answer</button>
       <div class="answer" id="eoc-railroad" hidden>
@@ -1090,6 +1103,7 @@ html[data-sec="eoc"] .dm-step[data-when="eoc"], html[data-sec="cart"] .dm-step[d
       </div>
       <button type="button" class="reveal-btn" data-reveal="cart-railroad">Reveal Analysis</button>
       <div class="answer" id="cart-railroad" hidden><strong>What is happening in the cartoon:</strong> An octopus labeled &quot;Railroad Monopoly&quot; spreads its tentacles across a map of California, gripping a ship, a stagecoach line, farmland, mining operations, and other businesses. Its head carries the faces of the Southern Pacific Railroad's founders.<br><br><strong>Connection to the railroad boom:</strong> By the 1880s, the Southern Pacific Railroad controlled so much of California's transportation and land that critics argued no business could operate without going through it. The octopus image captures the idea that the railroad's influence, like an octopus's arms, reached into nearly every part of the economy at once. Unlike a single competitor, it could not simply be avoided.<br><br><strong>Why the octopus image endured:</strong> This cartoon was so effective that &quot;the octopus&quot; became a lasting nickname for monopolistic corporations, later used in Frank Norris's 1901 novel about the railroad, The Octopus, and it set the visual template that later cartoonists reused for Standard Oil and other trusts.<br><br></div>
+      <div class="ccer"><div class="ccer-head">Go deeper: make the argument</div><div class="ccer-row"><div class="step-letter given">C</div><div class="ccer-txt"><b>Context</b>By the 1880s, the Southern Pacific Railroad controlled most of California's rail lines and owned millions of acres of land.</div></div><div class="ccer-row"><div class="step-letter given">C</div><div class="ccer-txt"><b>Claim</b>The railroads did more harm than good for ordinary people in the West. <i>Agree, disagree, or fix it.</i></div></div><div class="ccer-row"><div class="step-letter">E</div><div class="ccer-txt"><b>Evidence</b>Point to one detail in the image. Then give 2&ndash;3 details from the lesson.</div></div><div class="ccer-row"><div class="step-letter">R</div><div class="ccer-txt"><b>Reasoning</b>How does your evidence prove your answer?</div></div></div>
     </div>
     <div class="dm-steps">
       <div class="dm-step" data-when="act">
@@ -1179,6 +1193,7 @@ html[data-sec="eoc"] .dm-step[data-when="eoc"], html[data-sec="cart"] .dm-step[d
     <div data-sec="eoc" class="surface-block">
       <div class="eyebrow" style="margin-bottom:0.5rem">EOC Practice Question</div>
       <p class="qstem">What was the primary cause of tenement overcrowding and poor living conditions in industrial cities?</p>
+      <div class="ccer ccer-pre"><div class="ccer-head">Make the argument</div><div class="ccer-row"><div class="step-letter given">C</div><div class="ccer-txt"><b>Context</b>By 1900, New York's Lower East Side was one of the most crowded neighborhoods in the world.</div></div><div class="ccer-row"><div class="step-letter given">C</div><div class="ccer-txt"><b>Claim</b>Pick the answer you will defend.</div></div><div class="ccer-row"><div class="step-letter">E</div><div class="ccer-txt"><b>Evidence</b>Prove one of the wrong answers wrong.</div></div><div class="ccer-row"><div class="step-letter">R</div><div class="ccer-txt"><b>Reasoning</b>Why is your answer better than the next-best one? Then check.</div></div></div>
       <div class="opts"><div class="opt">A. Building codes and housing reforms were already in place and quickly corrected the worst conditions</div><div class="opt">B. Immigration and rural migration outpaced housing construction, and landlords packed families into unsanitary buildings to maximize profit</div><div class="opt">C. The cost of building each apartment was so high that landlords could not afford to build decent housing</div><div class="opt">D. Immigrant families preferred crowded housing and turned down better apartments that were available to them</div></div>
       <button type="button" class="reveal-btn" data-reveal="eoc-tenement">Reveal Answer</button>
       <div class="answer" id="eoc-tenement" hidden>
@@ -1264,6 +1279,7 @@ html[data-sec="eoc"] .dm-step[data-when="eoc"], html[data-sec="cart"] .dm-step[d
       </div>
       <button type="button" class="reveal-btn" data-reveal="cart-tenement">Reveal Analysis</button>
       <div class="answer" id="cart-tenement" hidden><strong>What is happening in the cartoon:</strong> A skeleton playing a violin leads a procession of ghostly figures, personifying vice, crime, and disease, rising up out of a tenement building and drifting out over the city skyline, including the neighborhoods of the wealthy.<br><br><strong>Connection to tenement conditions:</strong> The cartoon's caption states that the problems tenements breed &quot;invade the homes of rich and poor alike.&quot; Keppler is arguing that overcrowded, unsanitary housing was not just a problem for the poor who lived there. Disease and social breakdown born in the tenements could not be contained, and would eventually reach every part of the city.<br><br><strong>Why this argument mattered for reform:</strong> This kind of message, that tenement conditions threatened everyone regardless of class, was a key strategy Progressive Era reformers used to build broader political support for housing regulation, since appeals based purely on the suffering of the poor had not been enough to force change on their own.<br><br></div>
+      <div class="ccer"><div class="ccer-head">Go deeper: make the argument</div><div class="ccer-row"><div class="step-letter given">C</div><div class="ccer-txt"><b>Context</b>By 1900, about two-thirds of New York City's people lived in tenements.</div></div><div class="ccer-row"><div class="step-letter given">C</div><div class="ccer-txt"><b>Claim</b>Fear for the wealthy, not concern for the poor, is what finally pushed tenement reform. <i>Agree, disagree, or fix it.</i></div></div><div class="ccer-row"><div class="step-letter">E</div><div class="ccer-txt"><b>Evidence</b>Point to one detail in the image. Then give 2&ndash;3 details from the lesson.</div></div><div class="ccer-row"><div class="step-letter">R</div><div class="ccer-txt"><b>Reasoning</b>How does your evidence prove your answer?</div></div></div>
     </div>
     <div class="dm-steps">
       <div class="dm-step" data-when="act">
@@ -1673,6 +1689,8 @@ window.DBA_MYTHS = {"myths": {"m1": {"claim": "“The robber barons got rich fro
   const CHOICES = [['fact','Fact'],['myth','Myth'],['part','Partly true']];
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
+  const MYTH_CTX = {"m1": "Men like Carnegie, Rockefeller, and Vanderbilt built some of the largest fortunes in American history.", "m2": "Between 1892 and 1924, more than 12 million immigrants passed through Ellis Island in New York Harbor.", "m3": "In the Gilded Age, many factory workers worked 10 to 12 hours a day, six days a week."};
+  function mythCcer(id) { return `<div class="ccer ccer-pre"><div class="ccer-head">Make the argument</div><div class="ccer-row"><div class="step-letter given">C</div><div class="ccer-txt"><b>Context</b>${MYTH_CTX[id] || ""}</div></div><div class="ccer-row"><div class="step-letter given">C</div><div class="ccer-txt"><b>Claim</b>The statement above. Is it a fact, a myth, or partly true?</div></div><div class="ccer-row"><div class="step-letter">E</div><div class="ccer-txt"><b>Evidence</b>Give 2&ndash;3 details from the lesson that prove your call. Then tap.</div></div><div class="ccer-row"><div class="step-letter">R</div><div class="ccer-txt"><b>Reasoning</b>Why do so many people believe this?</div></div></div>`; }
   function renderMyth(el, d) {
     const pick = el.dataset.pick || '';
     const right = pick === d.answer;
@@ -1692,7 +1710,7 @@ window.DBA_MYTHS = {"myths": {"m1": {"claim": "“The robber barons got rich fro
     el.innerHTML = `
       <div class="myth-eyebrow">Myth or fact?</div>
       <p class="myth-claim">${esc(d.claim)}</p>
-      <p class="myth-help">Lots of people believe this. Make your call first, then check the evidence.</p>
+      ${mythCcer(el.dataset.myth)}
       <div class="myth-choices" role="group" aria-label="Myth or fact choices">${btns}</div>
       <div aria-live="polite">${reveal}</div>`;
     el.querySelectorAll('.myth-choice').forEach((b) => b.onclick = () => { el.dataset.pick = b.dataset.k; renderMyth(el, d); el.querySelector(`.myth-choice[data-k="${b.dataset.k}"]`).focus(); });
