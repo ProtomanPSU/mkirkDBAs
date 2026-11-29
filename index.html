@@ -427,7 +427,18 @@
       .module-card, .hub-bar, .milestone { padding: 1.1rem; }
       .step { gap: 0.7rem; }
     }
+
+    .view-switch { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 1rem;
+      margin: 0 0 1.25rem; font-size: calc(13px * var(--font-scale)); color: var(--text-2); }
+    .view-switch a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.9rem; border: 1px solid var(--border);
+      border-radius: 7px; background: var(--surface); color: var(--text); font-weight: 600; text-decoration: none; }
+    .view-switch a:hover { border-color: var(--navy); }
+    .view-switch a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
   </style>
+<script>
+/* If this device chose the classic layout last time, go there (choice is stored only on this device). */
+try { if (localStorage.getItem('site-view') === 'classic' && !/[?&]hub=1/.test(location.search)) location.replace('classic.html' + location.hash); } catch (e) {}
+</script>
 </head>
 <body class="">
 
@@ -452,6 +463,8 @@
 </header>
 
 <div class="container">
+
+<div class="view-switch"><span>New: everything for each module in one place.</span><a href="classic.html" id="to-classic">Prefer the old layout? Classic view →</a></div>
 
 <div class="orientation">
   <strong>How to use this page</strong>
@@ -1203,5 +1216,9 @@ var wordEdit = (function () {
   document.querySelectorAll('a[data-h]').forEach(function (a) { a.href = base + '#' + a.getAttribute('data-h'); });
   var v = document.querySelector('a[data-view-all]'); if (v) v.href = base;
 })();
+</script>
+<script>
+document.getElementById('to-classic').addEventListener('click', function () { try { localStorage.setItem('site-view', 'classic'); } catch (e) {} });
+try { localStorage.setItem('site-view', 'hub'); } catch (e) {}
 </script>
 </body></html>
