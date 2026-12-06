@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>U.S. History Timeline Sort</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root {
+  --bg: #eef5fb; --paper: #ffffff; --ink: #1d3247; --muted: #5a7189;
+  --sky: #5f9fd3; --sky-deep: #2f6fa6; --frost: #c9def0; --hi: #e4f0fa;
+  --good: #1f7a4d; --good-bg: #cdebd8; --bad: #b3261e; --bad-bg: #f7d3ce;
+  --display: "Lexend", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --body: "Atkinson Hyperlegible", "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1b28; --paper: #16263a; --ink: #e3eef8; --muted: #9db3c9;
+    --sky: #8cc3ee; --sky-deep: #a9d3f3; --frost: #2a4058; --hi: #1f3650;
+    --good: #7fd1aa; --good-bg: #1d4a36; --bad: #f2a39c; --bad-bg: #5a2723;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--body); font-size: 17px; line-height: 1.5;
+  padding: env(safe-area-inset-top, 0) env(safe-area-inset-right, 0) env(safe-area-inset-bottom, 0) env(safe-area-inset-left, 0);
+  -webkit-tap-highlight-color: transparent;
+}
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 16px 48px; }
+header { padding: 28px 0 8px; }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(26px, 6vw, 36px); line-height: 1.15; margin: 0 0 8px; color: var(--sky-deep); }
+.lede { margin: 0 0 6px; color: var(--muted); }
+.lede a { color: var(--sky-deep); font-weight: 700; }
+nav.mods { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 10px 0; border-bottom: 1px solid var(--frost); }
+.mods .label { font-family: var(--display); font-size: 13px; font-weight: 600; color: var(--muted); margin: 0 0 6px; letter-spacing: .02em; }
+.chips { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; }
+.chip { font: 600 17px var(--display); min-height: 44px; border-radius: 10px; border: 1.5px solid var(--frost); background: var(--paper); color: var(--ink); cursor: pointer; touch-action: manipulation; }
+.chip[aria-pressed="true"] { background: var(--sky-deep); border-color: var(--sky-deep); color: var(--paper); }
+button:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
+h2 { font-family: var(--display); font-size: 22px; margin: 22px 0 2px; }
+.how { color: var(--muted); margin: 0 0 12px; font-size: 15px; }
+ol.cards { list-style: none; margin: 0; padding: 0; position: relative; }
+.card {
+  display: grid; grid-template-columns: 34px 1fr auto; align-items: center; gap: 8px;
+  background: var(--paper); border: 1.5px solid var(--frost); border-radius: 12px;
+  padding: 8px 8px 8px 6px; margin: 0 0 8px; user-select: none; -webkit-user-select: none;
+  -webkit-touch-callout: none; transition: transform .18s ease;
+}
+.card.lifted { position: relative; z-index: 3; transition: none; box-shadow: 0 8px 22px rgba(0,0,0,.18); border-color: var(--sky); }
+.grip { width: 34px; height: 44px; display: grid; place-items: center; color: var(--muted); cursor: grab; touch-action: none; border: 0; background: none; font-size: 20px; padding: 0; }
+.txt { min-width: 0; }
+.ev { font-weight: 700; line-height: 1.3; }
+.yr { font-family: var(--display); font-weight: 700; font-variant-numeric: tabular-nums; margin-right: 6px; }
+.why { font-size: 15px; color: var(--muted); margin-top: 3px; }
+.moves { display: flex; gap: 4px; }
+.mv { width: 40px; height: 44px; border-radius: 9px; border: 1.5px solid var(--frost); background: var(--hi); color: var(--ink); font-size: 17px; cursor: pointer; touch-action: manipulation; }
+.mv:disabled { opacity: .35; cursor: default; }
+.card.right { border-color: var(--good); background: var(--good-bg); }
+.card.wrong { border-color: var(--bad); background: var(--bad-bg); }
+.checked .card { grid-template-columns: 1fr; padding: 10px 14px; }
+.checked .moves, .checked .grip { display: none; }
+.bar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 14px 0 0; }
+.go { font: 600 17px var(--display); min-height: 48px; padding: 0 20px; border-radius: 12px; border: 0; background: var(--sky-deep); color: var(--paper); cursor: pointer; touch-action: manipulation; }
+.go.alt { background: var(--paper); color: var(--sky-deep); border: 1.5px solid var(--sky-deep); }
+.result { font-family: var(--display); font-weight: 600; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+footer { margin-top: 28px; color: var(--muted); font-size: 14px; }
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Timeline Sort</h1>
+  <p class="lede">Put eight events from each module in the order they happened, earliest at the top. Then check your order to see the years and why each one matters.</p>
+  <p class="lede"><a href="./index.html">Back to the Course Hub</a></p>
+</header>
+<nav class="mods" aria-label="Modules">
+  <p class="label">Module</p>
+  <div class="chips" id="chips"></div>
+</nav>
+<main id="main"></main>
+<p class="sr" aria-live="polite" id="say"></p>
+<footer>Nothing is saved. Drag a card by its handle, or use the arrows.</footer>
+</div>
+<script>
+const DATA = {
+ "1": { t: "Civil War and Reconstruction", e: [
+  [1854, "Kansas-Nebraska Act", "Let settlers vote on slavery (popular sovereignty), which set off violence in \"Bleeding Kansas.\""],
+  [1857, "Dred Scott decision", "The Supreme Court ruled enslaved people were not citizens and Congress could not ban slavery in the territories."],
+  [1861, "Confederates fire on Fort Sumter", "The first shots of the Civil War, after eleven Southern states seceded."],
+  [1863, "Emancipation Proclamation", "Lincoln declared enslaved people in the rebelling states free and opened the Union army to Black soldiers."],
+  [1865, "13th Amendment ratified", "Ended slavery nationwide, except as punishment for a crime."],
+  [1868, "14th Amendment ratified", "Made formerly enslaved people citizens and promised equal protection of the laws."],
+  [1877, "Compromise of 1877", "Federal troops left the South, ending Reconstruction and opening the door to Jim Crow."],
+  [1890, "Massacre at Wounded Knee", "U.S. soldiers killed at least 250 Lakota people, the last major clash of the Plains wars."]]},
+ "2": { t: "The Gilded Age and Progressive Era", e: [
+  [1869, "Transcontinental Railroad completed", "Linked East and West, speeding settlement and national markets."],
+  [1876, "Bell patents the telephone", "One of the inventions that made the U.S. an industrial power."],
+  [1882, "Chinese Exclusion Act", "The first federal law to ban immigration by one nationality."],
+  [1886, "Haymarket Affair", "A bombing at a Chicago labor rally turned many Americans against unions."],
+  [1892, "Ellis Island opens", "The main gateway for millions of new immigrants from Southern and Eastern Europe."],
+  [1896, "Bryan's \"Cross of Gold\" speech", "The high point of Populism: farmers' call for free silver."],
+  [1906, "Meat Inspection Act", "After Upton Sinclair's The Jungle, the federal government began inspecting food."],
+  [1911, "Triangle Shirtwaist Factory fire", "146 garment workers died, leading to new workplace safety laws."]]},
+ "3": { t: "Imperialism and World War I", e: [
+  [1893, "Queen Liliuokalani overthrown", "American planters took power in Hawaii; the U.S. annexed it in 1898."],
+  [1898, "Spanish-American War", "The U.S. won Puerto Rico, Guam, and the Philippines and became a world power."],
+  [1899, "Open Door notes", "The U.S. asked for equal trading rights in China for all nations."],
+  [1904, "Roosevelt Corollary", "The U.S. claimed the right to police Latin America."],
+  [1915, "Lusitania sunk", "A German U-boat killed 128 Americans, pushing opinion against Germany."],
+  [1917, "U.S. enters World War I", "Unrestricted submarine warfare and the Zimmermann Telegram brought the U.S. in."],
+  [1918, "Armistice ends the fighting", "World War I fighting stopped on November 11."],
+  [1919, "Treaty of Versailles signed", "Wilson's League of Nations was in it, but the U.S. Senate never ratified it."]]},
+ "4": { t: "The 1920s and the Great Depression", e: [
+  [1920, "19th Amendment ratified", "Women won the right to vote nationwide."],
+  [1921, "Tulsa Race Massacre", "A white mob destroyed the Greenwood district, Tulsa's thriving Black community."],
+  [1924, "Immigration Act of 1924", "National-origin quotas sharply limited immigration from Southern and Eastern Europe and barred it from Asia."],
+  [1925, "Scopes Trial", "A clash between traditional religion and modern science over teaching evolution."],
+  [1929, "Stock market crash", "Black Tuesday helped set off the Great Depression."],
+  [1932, "Bonus Army driven out", "Troops forced out jobless WWI veterans, hurting Hoover's image."],
+  [1933, "FDR's first Hundred Days", "A burst of New Deal laws for relief, recovery, and reform."],
+  [1935, "Social Security Act", "Created old-age pensions and unemployment insurance."]]},
+ "5": { t: "World War II", e: [
+  [1935, "First Neutrality Act", "Congress tried to keep the U.S. out of another European war."],
+  [1938, "Kristallnacht", "Nazis attacked Jewish homes, shops, and synagogues across Germany."],
+  [1939, "Germany invades Poland", "Britain and France declared war; World War II began in Europe."],
+  [1941, "Attack on Pearl Harbor", "Japan's attack on December 7 brought the U.S. into the war."],
+  [1942, "Executive Order 9066", "About 120,000 Japanese Americans were forced into incarceration camps."],
+  [1943, "Zoot Suit Riots", "Servicemen attacked Mexican American youths in Los Angeles."],
+  [1944, "D-Day", "Allied troops landed in Normandy and opened a western front against Germany."],
+  [1945, "Atomic bombs dropped on Japan", "Hiroshima and Nagasaki were bombed; Japan surrendered weeks later."]]},
+ "6": { t: "The Cold War Years", e: [
+  [1947, "Truman Doctrine", "The U.S. promised to help nations resist communism (containment)."],
+  [1948, "Berlin Airlift", "U.S. and British planes supplied West Berlin during a Soviet blockade."],
+  [1950, "Korean War begins", "North Korea invaded the South; U.S.-led UN forces fought to a stalemate."],
+  [1957, "Sputnik launched", "The Soviet satellite started the space race and more U.S. spending on science education."],
+  [1962, "Cuban Missile Crisis", "Thirteen days at the edge of nuclear war over Soviet missiles in Cuba."],
+  [1964, "Gulf of Tonkin Resolution", "Congress gave Johnson broad power to escalate the war in Vietnam."],
+  [1968, "Tet Offensive", "A surprise attack that turned many Americans against the Vietnam War."],
+  [1974, "Nixon resigns", "The Watergate scandal deepened Americans' distrust of government."]]},
+ "7": { t: "Civil Rights and the Great Society", e: [
+  [1954, "Brown v. Board of Education", "The Supreme Court ruled school segregation unconstitutional."],
+  [1955, "Montgomery Bus Boycott begins", "After Rosa Parks's arrest, a 381-day boycott ended bus segregation."],
+  [1957, "Little Rock Nine", "Federal troops escorted nine Black students into Central High School."],
+  [1963, "March on Washington", "About 250,000 people marched; King gave his \"I Have a Dream\" speech."],
+  [1964, "Civil Rights Act", "Banned discrimination in public places and in hiring."],
+  [1965, "Voting Rights Act", "Banned literacy tests and sent federal examiners to register Black voters."],
+  [1973, "Roe v. Wade", "Recognized a right to abortion; the Court overturned it in Dobbs (2022)."],
+  [1978, "Regents v. Bakke", "Struck down racial quotas in college admissions but allowed race as one factor, until the Court ended that in 2023."]]},
+ "8": { t: "Modern America", e: [
+  [1970, "First Earth Day", "Millions rallied, and the EPA was created the same year."],
+  [1980, "Mariel boatlift", "About 125,000 Cubans arrived in Florida in a few months."],
+  [1989, "Fall of the Berlin Wall", "The symbol of a divided Europe came down."],
+  [1991, "Soviet Union collapses", "The Cold War ended and the U.S. was the only superpower left."],
+  [1994, "NAFTA takes effect", "Ended most tariffs among the U.S., Canada, and Mexico."],
+  [2000, "Bush v. Gore", "The Supreme Court ended the Florida recount, deciding the presidential election."],
+  [2001, "September 11 attacks", "Led to the War on Terror, wars in Afghanistan and Iraq, and the Department of Homeland Security."],
+  [2008, "Financial crisis", "A housing collapse set off the Great Recession, the worst downturn since the 1930s."]]}
+};
+
+const chips = document.getElementById("chips"), main = document.getElementById("main"), say = document.getElementById("say");
+const MODS = Object.keys(DATA);
+let mod = "1", order = [], checked = false, list = null;
+
+function el(tag, attrs = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) { if (k === "text") e.textContent = v; else e.setAttribute(k, v); }
+  for (const k of kids) if (k) e.append(k);
+  return e;
+}
+function shuffle(a) {
+  const n = a.length; let b;
+  do { b = a.slice(); for (let i = n - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } }
+  while (b.every((v, i) => v === i));
+  return b;
+}
+MODS.forEach(m => {
+  const b = el("button", { class: "chip", type: "button", "aria-pressed": "false", "aria-label": "Module " + m, text: m });
+  b.addEventListener("click", () => { location.hash = "m" + m; });
+  chips.append(b);
+});
+function fromHash() {
+  const m = (location.hash.match(/^#m([1-8])$/) || [])[1] || "1";
+  mod = m; order = shuffle(DATA[m].e.map((_, i) => i)); checked = false; render();
+}
+window.addEventListener("hashchange", fromHash);
+
+function render() {
+  [...chips.children].forEach((c, i) => c.setAttribute("aria-pressed", String(MODS[i] === mod)));
+  main.replaceChildren();
+  main.append(el("h2", { text: "Module " + mod + ": " + DATA[mod].t }),
+              el("p", { class: "how", text: checked ? "Green cards are in the right spot. Red cards are not." : "Earliest at the top, latest at the bottom." }));
+  list = el("ol", { class: "cards" + (checked ? " checked" : ""), "aria-label": "Events in your order" });
+  let right = 0;
+  order.forEach((ev, pos) => {
+    const [yr, name, why] = DATA[mod].e[ev];
+    const li = el("li", { class: "card", "data-ev": ev });
+    const grip = el("button", { class: "grip", type: "button", "aria-hidden": "true", tabindex: "-1", text: "≡" });
+    const txt = el("div", { class: "txt" });
+    const evline = el("div", { class: "ev" });
+    if (checked) evline.append(el("span", { class: "yr", text: yr }));
+    evline.append(name);
+    txt.append(evline);
+    if (checked) {
+      const ok = ev === pos; if (ok) right++;
+      li.classList.add(ok ? "right" : "wrong");
+      txt.append(el("div", { class: "why", text: why }));
+    }
+    const up = el("button", { class: "mv", type: "button", "aria-label": "Move " + name + " earlier", text: "↑" });
+    const dn = el("button", { class: "mv", type: "button", "aria-label": "Move " + name + " later", text: "↓" });
+    if (pos === 0) up.disabled = true;
+    if (pos === order.length - 1) dn.disabled = true;
+    up.addEventListener("click", () => move(pos, pos - 1, true));
+    dn.addEventListener("click", () => move(pos, pos + 1, true));
+    li.append(grip, txt, el("div", { class: "moves" }, up, dn));
+    grip.addEventListener("pointerdown", e => startDrag(e, li, pos));
+    list.append(li);
+  });
+  main.append(list);
+  const bar = el("div", { class: "bar" });
+  if (!checked) {
+    const go = el("button", { class: "go", type: "button", text: "Check my order" });
+    go.addEventListener("click", () => { checked = true; render(); say.textContent = right + " of 8 in the right spot."; });
+    bar.append(go);
+  } else {
+    bar.append(el("span", { class: "result", text: right + " of 8 in the right spot" }));
+    const fix = el("button", { class: "go", type: "button", text: "Keep sorting" });
+    fix.addEventListener("click", () => { checked = false; render(); });
+    const again = el("button", { class: "go alt", type: "button", text: "Shuffle again" });
+    again.addEventListener("click", () => { order = shuffle(order.map((_, i) => i)); checked = false; render(); });
+    if (right < 8) bar.append(fix);
+    bar.append(again);
+    const nextIdx = MODS.indexOf(mod) + 1;
+    if (nextIdx < MODS.length) {
+      const nx = el("button", { class: "go alt", type: "button", text: "Module " + MODS[nextIdx] + " →" });
+      nx.addEventListener("click", () => { location.hash = "m" + MODS[nextIdx]; window.scrollTo(0, 0); });
+      bar.append(nx);
+    }
+  }
+  main.append(bar);
+}
+function move(from, to, announce) {
+  if (to < 0 || to >= order.length || from === to) return;
+  const [x] = order.splice(from, 1); order.splice(to, 0, x);
+  render();
+  if (announce) {
+    const btn = list.children[to].querySelectorAll(".mv")[to < from ? 0 : 1];
+    (btn && !btn.disabled ? btn : list.children[to].querySelector(".mv:not(:disabled)")).focus();
+    say.textContent = DATA[mod].e[x][1] + ", now number " + (to + 1) + " of 8.";
+  }
+}
+
+// Drag by the handle. iOS can cancel a touch (pointercancel); treat that as a drop so the card never sticks.
+let drag = null;
+function startDrag(e, li, pos) {
+  if (checked) return;
+  e.preventDefault();
+  const cards = [...list.children];
+  drag = { li, pos, y0: e.clientY, tops: cards.map(c => c.getBoundingClientRect().top), h: li.getBoundingClientRect().height + 8, target: pos, id: e.pointerId };
+  li.classList.add("lifted");
+  try { e.target.setPointerCapture(e.pointerId); } catch (_) {}
+  e.target.addEventListener("pointermove", onMove);
+  e.target.addEventListener("pointerup", endDrag);
+  e.target.addEventListener("pointercancel", endDrag);
+}
+function onMove(e) {
+  if (!drag || e.pointerId !== drag.id) return;
+  const dy = e.clientY - drag.y0;
+  drag.li.style.transform = "translateY(" + dy + "px)";
+  const n = order.length;
+  let t = Math.round(drag.pos + dy / drag.h);
+  t = Math.max(0, Math.min(n - 1, t));
+  drag.target = t;
+  [...list.children].forEach((c, i) => {
+    if (c === drag.li) return;
+    let shift = 0;
+    if (t > drag.pos && i > drag.pos && i <= t) shift = -drag.h;
+    if (t < drag.pos && i < drag.pos && i >= t) shift = drag.h;
+    c.style.transform = shift ? "translateY(" + shift + "px)" : "";
+  });
+}
+function endDrag(e) {
+  if (!drag || e.pointerId !== drag.id) return;
+  e.target.removeEventListener("pointermove", onMove);
+  e.target.removeEventListener("pointerup", endDrag);
+  e.target.removeEventListener("pointercancel", endDrag);
+  const { pos, target } = drag; drag = null;
+  if (target !== pos) move(pos, target, false); else render();
+}
+fromHash();
+</script>
+</body>
+</html>

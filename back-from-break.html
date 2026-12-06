@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Welcome Back: Module Recaps</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+:root {
+  --bg: #eef5fb; --paper: #ffffff; --ink: #1d3247; --muted: #5a7189;
+  --sky: #5f9fd3; --sky-deep: #2f6fa6; --frost: #c9def0; --hi: #e4f0fa;
+  --display: "Lexend", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --body: "Atkinson Hyperlegible", "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1b28; --paper: #16263a; --ink: #e3eef8; --muted: #9db3c9;
+    --sky: #8cc3ee; --sky-deep: #a9d3f3; --frost: #2a4058; --hi: #1f3650;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--body); font-size: 17px; line-height: 1.5;
+  padding: env(safe-area-inset-top, 0) env(safe-area-inset-right, 0) env(safe-area-inset-bottom, 0) env(safe-area-inset-left, 0);
+  -webkit-tap-highlight-color: transparent;
+}
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 16px 48px; }
+header { padding: 28px 0 8px; }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(26px, 6vw, 36px); line-height: 1.15; margin: 0 0 8px; color: var(--sky-deep); }
+.lede { margin: 0 0 6px; color: var(--muted); }
+.lede a, .next a { color: var(--sky-deep); font-weight: 700; }
+nav.mods { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 10px 0; border-bottom: 1px solid var(--frost); }
+.mods .label { font-family: var(--display); font-size: 13px; font-weight: 600; color: var(--muted); margin: 0 0 6px; letter-spacing: .02em; }
+.chips { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; }
+.chip { font: 600 17px var(--display); min-height: 44px; border-radius: 10px; border: 1.5px solid var(--frost); background: var(--paper); color: var(--ink); cursor: pointer; touch-action: manipulation; }
+.chip[aria-pressed="true"] { background: var(--sky-deep); border-color: var(--sky-deep); color: var(--paper); }
+.chip:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
+h2 { font-family: var(--display); font-size: 22px; margin: 22px 0 4px; }
+.big { background: var(--hi); border-radius: 14px; padding: 14px 16px; margin: 10px 0 14px; }
+.big b { font-family: var(--display); }
+.lesson { background: var(--paper); border: 1px solid var(--frost); border-radius: 14px; padding: 14px 16px; margin: 12px 0; }
+.lesson h3 { font-family: var(--display); font-size: 18px; line-height: 1.3; margin: 0 0 4px; color: var(--sky-deep); }
+.lesson p { margin: 0 0 8px; }
+.terms { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.terms li { font-size: 14px; background: var(--hi); border-radius: 999px; padding: 2px 10px; }
+.next { background: var(--paper); border: 1.5px dashed var(--sky); border-radius: 14px; padding: 14px 16px; margin: 18px 0 0; }
+.next p { margin: 0 0 6px; }
+footer { margin-top: 28px; color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Welcome Back</h1>
+  <p class="lede">Pick the module you were working in. Read the recap (about two minutes), then warm up with that module's Quick Checks before your next lesson.</p>
+  <p class="lede"><a href="./index.html">Back to the Course Hub</a></p>
+</header>
+<nav class="mods" aria-label="Modules">
+  <p class="label">Module</p>
+  <div class="chips" id="chips"></div>
+</nav>
+<main id="main"></main>
+<footer>Nothing is saved on this page.</footer>
+</div>
+<script>
+const DATA = {
+ "1": { t: "Civil War and Reconstruction",
+  big: "The fight over slavery split the nation, the Civil War ended slavery, and Reconstruction tried, and then failed, to protect the rights of freed people.",
+  l: [
+  ["1.01", "A Great Divide", "Compromises over slavery in the new western lands kept breaking down. The Kansas-Nebraska Act and the Dred Scott decision pushed North and South past the point of compromise.", ["popular sovereignty", "Dred Scott", "secession"]],
+  ["1.02", "Civil War", "The Union's larger population and industry outlasted the Confederacy. The Emancipation Proclamation made ending slavery a goal of the war.", ["Emancipation Proclamation", "Gettysburg", "total war"]],
+  ["1.03", "Rebuilding the Government", "Lincoln, Johnson, and Congress fought over how to bring the South back into the Union. The 13th, 14th, and 15th Amendments ended slavery, made freed people citizens, and protected Black men's right to vote.", ["Reconstruction Amendments", "Freedmen's Bureau", "Radical Republicans"]],
+  ["1.04", "A New South", "Sharecropping kept many freed families tied to the land and in debt. After 1877, Southern states passed Jim Crow laws, and Plessy v. Ferguson allowed \"separate but equal.\"", ["sharecropping", "Jim Crow", "Plessy v. Ferguson"]],
+  ["1.05", "Face of Freedom", "Freed people built schools, churches, and families and won elected offices. Black Codes, the Ku Klux Klan, and violence were used to take those gains back.", ["Black Codes", "Ku Klux Klan", "Hiram Revels"]],
+  ["1.06", "Westward Expansion", "Railroads and the Homestead Act pulled settlers west. American Indian nations lost most of their land through wars, broken treaties, reservations, and the Dawes Act.", ["Homestead Act", "Dawes Act", "Wounded Knee"]]]},
+ "2": { t: "The Gilded Age and Progressive Era",
+  big: "Big business and new inventions made the U.S. an industrial giant, while farmers, workers, immigrants, and reformers pushed back against the problems it created.",
+  l: [
+  ["2.01", "Industrialization Changes America", "Railroads, steel, and oil grew into giant corporations led by men like Carnegie and Rockefeller. Cities grew fast as people moved in for factory jobs.", ["monopoly", "vertical integration", "urbanization"]],
+  ["2.02", "Innovation Nation", "Inventions like the telephone, electric light, and assembly line changed daily life and work. New technology also made mass production possible.", ["Edison", "Bell", "mass production"]],
+  ["2.03", "Populism", "Farmers squeezed by debt, falling prices, and railroad rates organized into the Grange and the Populist Party. Their ideas, like the income tax and direct election of senators, later became law.", ["Populist Party", "free silver", "William Jennings Bryan"]],
+  ["2.04", "Coming to America", "Millions of immigrants arrived through Ellis Island and Angel Island looking for work and freedom. Many faced nativism and laws like the Chinese Exclusion Act.", ["nativism", "Ellis Island", "Chinese Exclusion Act"]],
+  ["2.05", "Gilded Age Politics and Progressivism", "Political machines and corruption led reformers to demand change. Progressives used muckraking, new laws, and amendments to fix problems in business and government.", ["muckrakers", "trust-busting", "17th Amendment"]],
+  ["2.06", "Labor Movements", "Workers formed unions to fight long hours, low pay, and unsafe factories. Strikes like Homestead and Pullman often ended in violence and defeat for workers.", ["Knights of Labor", "AFL", "Pullman Strike"]],
+  ["2.07", "Social Change", "Women, African Americans, and other groups organized for rights. Leaders like Ida B. Wells, W.E.B. Du Bois, and Booker T. Washington debated how to win equality.", ["suffrage", "NAACP", "Ida B. Wells"]]]},
+ "3": { t: "Imperialism and World War I",
+  big: "The U.S. reached overseas for markets and power, then was pulled into World War I, which changed life at home and America's role in the world.",
+  l: [
+  ["3.01", "Isolationism, Intervention, and Imperialism", "Americans argued over whether to stay out of world affairs or build an empire. Business needs, naval power, and ideas about spreading American culture drove expansion.", ["imperialism", "Alfred Thayer Mahan", "isolationism"]],
+  ["3.02", "Territorial Expansion", "The U.S. took Hawaii and, after the Spanish-American War, Puerto Rico, Guam, and the Philippines. It also built the Panama Canal and claimed the right to police Latin America.", ["Spanish-American War", "Panama Canal", "Roosevelt Corollary"]],
+  ["3.03", "The Great War", "Alliances, militarism, imperialism, and nationalism turned one assassination into a world war. The U.S. stayed neutral at first.", ["MAIN causes", "alliances", "neutrality"]],
+  ["3.04", "Preparing for War", "German submarine attacks and the Zimmermann Telegram brought the U.S. into the war in 1917. The government drafted soldiers and organized the economy for war.", ["Zimmermann Telegram", "Selective Service Act", "Lusitania"]],
+  ["3.05", "A New Kind of War", "Trench warfare, machine guns, poison gas, tanks, and airplanes made the war deadly. American troops helped break the stalemate in 1918.", ["trench warfare", "no man's land", "AEF"]],
+  ["3.06", "The War at Home", "Women and African Americans took new jobs, and the Great Migration began. The government limited free speech with the Espionage and Sedition Acts.", ["Great Migration", "Espionage Act", "propaganda"]],
+  ["3.07", "Peace, Demobilization, and Next Steps", "Wilson's Fourteen Points and League of Nations shaped the peace talks, but the Senate rejected the Treaty of Versailles. At home, returning soldiers, strikes, and the Red Scare followed.", ["Fourteen Points", "League of Nations", "Red Scare"]]]},
+ "4": { t: "The 1920s and the Great Depression",
+  big: "The 1920s brought new freedoms, new culture, and new fears. Then the economy collapsed, and the New Deal greatly expanded what the federal government does.",
+  l: [
+  ["4.01", "Isolationism", "After the war, many Americans wanted to stay out of world problems. New laws set quotas that sharply limited immigration.", ["isolationism", "quota system", "Sacco and Vanzetti"]],
+  ["4.02", "The Roaring Twenties", "Cars, radios, and buying on credit changed everyday life. Business boomed, but farmers and some workers were left out.", ["consumerism", "installment buying", "Model T"]],
+  ["4.03", "Cultural Changes of the 1920s", "Jazz, the Harlem Renaissance, and flappers stood for new freedoms. Prohibition and the Scopes Trial showed a clash between old and new values.", ["Harlem Renaissance", "Prohibition", "Scopes Trial"]],
+  ["4.04", "Challenges to Civil Rights", "The Ku Klux Klan grew again, and racial violence like the Tulsa Race Massacre struck Black communities. Leaders like Marcus Garvey called for Black pride and independence.", ["Tulsa Race Massacre", "Marcus Garvey", "nativism"]],
+  ["4.05", "The Great Depression", "Overproduction, buying stocks on margin, and bank failures led to the crash of 1929 and the Great Depression. Millions lost jobs, homes, and farms, and the Dust Bowl made life in the Plains even harder.", ["stock market crash", "Dust Bowl", "Hoovervilles"]],
+  ["4.06", "The New Deal", "FDR's New Deal created programs for relief, recovery, and reform, like the CCC, WPA, and Social Security. Critics said it went too far or not far enough.", ["relief, recovery, reform", "Social Security", "court packing"]]]},
+ "5": { t: "World War II",
+  big: "Dictators rose, the U.S. tried to stay neutral, and Pearl Harbor brought it into a world war it fought in Europe, the Pacific, and on the home front.",
+  l: [
+  ["5.01", "World War Again", "Dictators in Germany, Italy, and Japan took land while Britain and France tried appeasement. The U.S. passed Neutrality Acts but then helped the Allies with Lend-Lease.", ["appeasement", "Neutrality Acts", "Lend-Lease"]],
+  ["5.02", "War in Europe", "After Pearl Harbor, the U.S. joined the Allies. Campaigns in North Africa and Italy and the D-Day landing in 1944 led to Germany's defeat.", ["Allies and Axis", "D-Day", "Battle of the Bulge"]],
+  ["5.03", "War in the Pacific", "After Pearl Harbor, the U.S. won at Midway and used island hopping to move toward Japan. Battles like Iwo Jima and Okinawa were very costly.", ["Pearl Harbor", "Midway", "island hopping"]],
+  ["5.04", "Holocaust", "The Nazis murdered six million Jews and millions of others. The U.S. and other countries did little to take in refugees before the war.", ["Holocaust", "Kristallnacht", "Nuremberg Trials"]],
+  ["5.05", "The Home Front", "Factories switched to war production, and women and minorities filled new jobs. Japanese Americans were forced into incarceration camps under Executive Order 9066.", ["rationing", "Rosie the Riveter", "Executive Order 9066"]],
+  ["5.06", "War Ends", "Germany surrendered in May 1945. Truman decided to use atomic bombs on Hiroshima and Nagasaki, and Japan surrendered that August.", ["Manhattan Project", "Hiroshima", "V-J Day"]]]},
+ "6": { t: "The Cold War Years",
+  big: "The U.S. and the Soviet Union faced off for decades. Containment shaped wars in Korea and Vietnam, fear of communism shaped life at home, and the 1960s and 70s brought protest and distrust.",
+  l: [
+  ["6.01", "Post WWII", "The GI Bill helped veterans buy homes and go to college. The U.S. helped rebuild Europe with the Marshall Plan and joined the United Nations.", ["GI Bill", "Marshall Plan", "United Nations"]],
+  ["6.02", "The Fifties and Sixties", "A baby boom, suburbs, and TV changed American life. Not everyone shared in the prosperity, and young people began to question the culture.", ["baby boom", "suburbs", "counterculture"]],
+  ["6.03", "Red Scare", "Fear of communist spies led to loyalty checks, HUAC hearings, and McCarthyism. Many people lost jobs over accusations without proof.", ["McCarthyism", "HUAC", "Rosenbergs"]],
+  ["6.04", "The Korean War", "North Korea invaded South Korea in 1950, and UN forces led by the U.S. pushed back. The war ended in a stalemate near the 38th parallel.", ["containment", "38th parallel", "MacArthur"]],
+  ["6.05", "The Cold War", "The U.S. and Soviets raced for nuclear weapons and space. The Berlin Airlift, Sputnik, and the Cuban Missile Crisis were key moments.", ["arms race", "space race", "Cuban Missile Crisis"]],
+  ["6.06", "Vietnam War", "The U.S. tried to stop communism in Vietnam and escalated after the Gulf of Tonkin Resolution. The Tet Offensive and protests at home turned many against the war.", ["domino theory", "Gulf of Tonkin", "Tet Offensive"]],
+  ["6.07", "Disillusionment", "The Pentagon Papers, Kent State, and Watergate made many Americans distrust their government. Nixon resigned in 1974.", ["Watergate", "Pentagon Papers", "26th Amendment"]]]},
+ "7": { t: "Civil Rights and the Great Society",
+  big: "Activists used courts, protests, and new laws to fight segregation and discrimination, and other groups built their own movements for equal rights.",
+  l: [
+  ["7.01", "Great Society", "President Johnson's Great Society tried to end poverty and expand opportunity. It created Medicare, Medicaid, and new education programs.", ["War on Poverty", "Medicare", "Medicaid"]],
+  ["7.02", "Peace or Power", "Civil rights leaders debated nonviolence versus more forceful approaches. King's peaceful protest and Malcolm X and Black Power offered different paths.", ["nonviolence", "Black Power", "Malcolm X"]],
+  ["7.03", "Diverse Voices in the Civil Rights Movement", "Women, Latino Americans, American Indians, and others organized for equal rights. Leaders like Cesar Chavez and groups like NOW and AIM led the way.", ["Cesar Chavez", "NOW", "American Indian Movement"]],
+  ["7.04", "Civil Rights Decisions", "Brown v. Board ended legal school segregation, and the Civil Rights Act and Voting Rights Act became law. Later court cases dealt with affirmative action and other rights.", ["Brown v. Board", "Civil Rights Act", "Voting Rights Act"]]]},
+ "8": { t: "Modern America",
+  big: "The Cold War ended, the U.S. faced terrorism and economic crises, and new technology and global trade changed how Americans live and work.",
+  l: [
+  ["8.01", "End of the Cold War and 20th Century", "Reagan's military buildup and reforms in the Soviet Union led to the fall of the Berlin Wall in 1989 and the Soviet collapse in 1991. The U.S. became the world's only superpower.", ["Reagan", "Berlin Wall", "Gorbachev"]],
+  ["8.02", "Politics in the 21st Century", "The disputed 2000 election, the September 11 attacks, and the War on Terror shaped a new era. Politics grew more divided.", ["Bush v. Gore", "September 11", "Patriot Act"]],
+  ["8.03", "Social and Environmental Changes", "Movements for the environment, disability rights, and LGBTQ rights won new laws and court rulings. Immigration, including from Cuba and Haiti to Florida, changed communities.", ["EPA", "Americans with Disabilities Act", "Mariel boatlift"]],
+  ["8.04", "Globalization and Economic Changes", "Trade deals like NAFTA and the internet connected economies around the world. The 2008 financial crisis caused the Great Recession.", ["globalization", "NAFTA", "Great Recession"]]]}
+};
+
+const chips = document.getElementById("chips"), main = document.getElementById("main");
+const MODS = Object.keys(DATA);
+function el(tag, attrs = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) { if (k === "text") e.textContent = v; else e.setAttribute(k, v); }
+  for (const k of kids) if (k) e.append(k);
+  return e;
+}
+MODS.forEach(m => {
+  const b = el("button", { class: "chip", type: "button", "aria-pressed": "false", "aria-label": "Module " + m, text: m });
+  b.addEventListener("click", () => { location.hash = "m" + m; });
+  chips.append(b);
+});
+function render() {
+  const m = (location.hash.match(/^#m([1-8])$/) || [])[1] || "1";
+  const d = DATA[m];
+  [...chips.children].forEach((c, i) => c.setAttribute("aria-pressed", String(MODS[i] === m)));
+  main.replaceChildren();
+  main.append(el("h2", { text: "Module " + m + ": " + d.t }));
+  const big = el("div", { class: "big" }, el("b", { text: "The big idea: " }), d.big);
+  main.append(big);
+  d.l.forEach(([n, t, s, terms]) => {
+    const card = el("section", { class: "lesson", id: n });
+    card.append(el("h3", { text: n + " " + t }), el("p", { text: s }));
+    const ul = el("ul", { class: "terms", "aria-label": "Key terms" });
+    terms.forEach(x => ul.append(el("li", { text: x })));
+    card.append(ul);
+    main.append(card);
+  });
+  const nx = el("div", { class: "next" });
+  const p1 = el("p"); p1.append("Warm up: ", el("a", { href: "./quick-checks.html#m" + m, text: "Module " + m + " Quick Checks" }));
+  const p2 = el("p"); p2.append("Then: ", el("a", { href: "./timeline-sort.html#m" + m, text: "put Module " + m + " in order" }));
+  const p3 = el("p", { text: "Then pick up with the next lesson in your course." });
+  nx.append(p1, p2, p3);
+  main.append(nx);
+}
+window.addEventListener("hashchange", () => { render(); window.scrollTo(0, 0); });
+render();
+</script>
+</body>
+</html>
