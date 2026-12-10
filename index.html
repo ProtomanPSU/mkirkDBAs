@@ -3,7 +3,7 @@
 <html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>US History — Course Hub</title>
+  <title>US History — DBA Prep</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&amp;display=swap" rel="stylesheet">
@@ -379,73 +379,14 @@
       .controls { display: none; }
     }
 
-    /* ---------- Course hub (module cards) ---------- */
-    .hub-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 1.5rem;
-      background: var(--surface); border: 1.5px solid var(--navy); border-radius: 10px; padding: 1.25rem 1.5rem; margin-bottom: 1.25rem; }
-    .hub-bar-text { flex: 1 1 260px; min-width: 0; }
-    .hub-eyebrow { font-size: calc(12px * var(--font-scale)); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.3rem; }
-    .hub-title { font-family: 'Playfair Display', serif; font-size: calc(1.2rem * var(--font-scale)); font-weight: 700; color: var(--text); line-height: 1.3; }
-    .hub-sub { font-size: calc(14px * var(--font-scale)); color: var(--text-2); margin-top: 0.25rem; }
-    .hub-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
-    .jump { margin: 0 0 2rem; }
-    .jump-label { font-size: calc(12px * var(--font-scale)); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-3); margin-bottom: 0.5rem; }
-    .jump-mods { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; }
-    .jump-more { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-    .jump-more a { flex: 1 1 auto; }
-    .jump a { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; padding: 0 0.6rem;
-      border: 1px solid var(--border); border-radius: 7px; background: var(--surface); color: var(--text); text-decoration: none;
-      font-weight: 600; font-size: calc(14px * var(--font-scale)); }
-    .jump a:hover { border-color: var(--navy); }
-    .module-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.5rem; margin-bottom: 1.25rem; scroll-margin-top: 1rem; }
-    .module-card h2.dba-card-title { margin: 0 0 0.75rem; }
-    .steps { list-style: none; margin: 0; padding: 0; }
-    .step { display: flex; gap: 0.9rem; padding: 0.9rem 0; border-top: 1px solid var(--border); }
-    .step-num { flex: 0 0 auto; width: 2rem; height: 2rem; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
-      background: var(--navy); color: #fff; font-weight: 700; font-size: calc(14px * var(--font-scale)); margin-top: 0.1rem; }
-    .step-body { flex: 1; min-width: 0; }
-    .step-label { font-size: calc(11px * var(--font-scale)); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
-    .step-title { font-size: calc(15px * var(--font-scale)); color: var(--text); margin: 0.15rem 0 0.6rem; line-height: 1.45; }
-    .step-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
-    .pill { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1rem; border: 1.5px solid var(--navy); border-radius: 6px;
-      color: var(--navy); background: transparent; font-weight: 600; font-size: calc(13px * var(--font-scale)); text-decoration: none; }
-    .pill:hover { background: rgba(28,43,58,0.06); }
-    .pill.solid { background: var(--navy); color: #fff; }
-    .step-actions .dba-card-cta { min-height: 44px; display: inline-flex; align-items: center; gap: 0.3rem; padding: 0 1.25rem; }
-    .lessons { margin-top: 0.6rem; font-size: calc(13px * var(--font-scale)); color: var(--text-2); display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
-    .lessons a { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; min-width: 52px; padding: 0 0.6rem;
-      border: 1px solid var(--border); border-radius: 6px; color: var(--text); text-decoration: none; font-variant-numeric: tabular-nums; }
-    .lessons a:hover { border-color: var(--navy); }
-    .milestone { border: 1.5px dashed var(--accent); border-radius: 10px; padding: 1.25rem 1.5rem; margin: 1.75rem 0 2rem; background: transparent; scroll-margin-top: 1rem; }
-    .milestone .hub-title { margin-bottom: 0.35rem; }
-    .milestone p { font-size: calc(14px * var(--font-scale)); color: var(--text-2); margin: 0 0 0.8rem; }
-    .pill:focus-visible, .jump a:focus-visible, .lessons a:focus-visible, .dba-card-cta:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-    html[data-theme="dark"] .module-card { background: #1f1d17; border-color: #302c24; }
-    html[data-theme="dark"] .pill { color: #9cc0e4; border-color: #4a7aaa; }
-    html[data-theme="dark"] .pill.solid { color: #fff; background: #4a7aaa; }
-    html[data-theme="dark"] .pill:hover { background: rgba(74,122,170,0.15); }
-    @media (max-width: 560px) {
-      .module-card, .hub-bar, .milestone { padding: 1.1rem; }
-      .step { gap: 0.7rem; }
-    }
-
-    .view-switch { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 1rem;
-      margin: 0 0 1.25rem; font-size: calc(13px * var(--font-scale)); color: var(--text-2); }
-    .view-switch a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 0.9rem; border: 1px solid var(--border);
-      border-radius: 7px; background: var(--surface); color: var(--text); font-weight: 600; text-decoration: none; }
-    .view-switch a:hover { border-color: var(--navy); }
-    .view-switch a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
   </style>
-<script>
-/* If this device chose the classic layout last time, go there (choice is stored only on this device). */
-try { if (localStorage.getItem('site-view') === 'classic' && !/[?&]hub=1/.test(location.search)) location.replace('classic.html' + location.hash); } catch (e) {}
-</script>
 </head>
 <body class="">
 
 <header class="page-header">
 <div class="header-inner">
   <div class="header-content">
-    <div class="dba-label">US History · Course Hub</div>
+    <div class="dba-label">US History · Discussion-Based Assessment</div>
     <h1 class="page-title">Post-Civil War Through Modern America</h1>
   </div>
   <div class="controls">
@@ -464,265 +405,77 @@ try { if (localStorage.getItem('site-view') === 'classic' && !/[?&]hub=1/.test(l
 
 <div class="container">
 
-<div class="view-switch"><span>New: everything for each module in one place.</span><a href="classic.html" id="to-classic">Prefer the old layout? Classic view →</a></div>
-
 <div class="orientation">
   <strong>How to use this page</strong>
-  Pick your module and work through the steps in order: read, check yourself, get ready for your DBA, then study for the module exam. Your teacher will give you the password for each DBA.</div>
+  Your DBA is a live conversation with your teacher about this module's content. Your teacher will give you the password for your module.&nbsp;</div>
 
-<div class="hub-bar">
-  <div class="hub-bar-text">
-    <div class="hub-eyebrow">Study materials</div>
-    <div class="hub-title">All your notes and study guides in one Google Doc</div>
-    <div class="hub-sub">Make your own copy once so you can type in it. The links below open the right section.</div>
+<a class="plan-card" href="quick-checks.html">
+  <div class="plan-text">
+    <div class="plan-eyebrow">Self-check · Modules 1–8</div>
+    <div class="plan-title">Quick Checks: are you ready?</div>
+    <div class="plan-sub">Answer three questions per lesson and see right away if you got it, plus why.</div>
   </div>
-  <div class="hub-actions"><a class="pill solid" href="https://docs.google.com/document/d/1pvXrkl-1sbMmtEjiJ85tjV2kSO1XUTVSHDs5WilmLcI/copy" target="_blank" rel="noopener">Make my own copy ↗</a><a class="pill" href="https://docs.google.com/document/d/1pvXrkl-1sbMmtEjiJ85tjV2kSO1XUTVSHDs5WilmLcI/edit?usp=sharing" data-view-all target="_blank" rel="noopener">View only ↗</a></div>
+  <span class="dba-card-cta">Start Quick Checks →</span>
+</a>
+
+<a class="plan-card" href="eoc-practice-test.html">
+  <div class="plan-text">
+    <div class="plan-eyebrow">EOC practice · 30 or 60 questions</div>
+    <div class="plan-title">EOC Practice Test</div>
+    <div class="plan-sub">Take a practice EOC, then see your score, the benchmarks to review, and why each answer is right.</div>
+  </div>
+  <span class="dba-card-cta">Start practice test →</span>
+</a>
+
+<div class="dba-grid">
+  <div class="dba-card" data-dba="1">
+    <div class="dba-card-number">Module 1 · DBA 1</div>
+    <div class="dba-card-title">Reconstruction Era</div>
+    <div class="dba-card-cta"><span class="lock-icon">🔒</span> Start DBA</div>
+  </div>
+
+  <div class="dba-card" data-dba="2">
+    <div class="dba-card-number">Module 2 · DBA 2</div>
+    <div class="dba-card-title">Industrial Transformation</div>
+    <div class="dba-card-cta"><span class="lock-icon">🔒</span> Start DBA</div>
+  </div>
+
+  <div class="dba-card" data-dba="3">
+    <div class="dba-card-number">Module 3 · DBA 3</div>
+    <div class="dba-card-title">American Imperialism &amp; WWI</div>
+    <div class="dba-card-cta"><span class="lock-icon">🔒</span> Start DBA</div>
+  </div>
+
+  <div class="dba-card" data-dba="4">
+    <div class="dba-card-number">Module 4 · DBA 4</div>
+    <div class="dba-card-title">The 1920s &amp; Great Depression</div>
+    <div class="dba-card-cta"><span class="lock-icon">🔒</span> Start DBA</div>
+  </div>
+
+  <div class="dba-card" data-dba="5">
+    <div class="dba-card-number">Module 5 · DBA 5</div>
+    <div class="dba-card-title">World War II &amp; the Atomic Age</div>
+    <div class="dba-card-cta"><span class="lock-icon">🔒</span> Start DBA</div>
+  </div>
+
+  <div class="dba-card" data-dba="6">
+    <div class="dba-card-number">Module 6 · DBA 6</div>
+    <div class="dba-card-title">The Cold War</div>
+    <div class="dba-card-cta"><span class="lock-icon">🔒</span> Start DBA</div>
+  </div>
+
+  <div class="dba-card" data-dba="7">
+    <div class="dba-card-number">Module 7 · DBA 7</div>
+    <div class="dba-card-title">Civil Rights &amp; the Great Society</div>
+    <div class="dba-card-cta"><span class="lock-icon">🔒</span> Start DBA</div>
+  </div>
+
+  <div class="dba-card" data-dba="8">
+    <div class="dba-card-number">Module 8 · DBA 8</div>
+    <div class="dba-card-title">Modern America</div>
+    <div class="dba-card-cta"><span class="lock-icon">🔒</span> Start DBA</div>
+  </div>
 </div>
-
-<nav class="jump" aria-label="Jump to a module">
-  <div class="jump-label">Jump to a module</div>
-  <div class="jump-mods"><a href="#module-1" aria-label="Module 1">1</a><a href="#module-2" aria-label="Module 2">2</a><a href="#module-3" aria-label="Module 3">3</a><a href="#module-4" aria-label="Module 4">4</a><a href="#module-5" aria-label="Module 5">5</a><a href="#module-6" aria-label="Module 6">6</a><a href="#module-7" aria-label="Module 7">7</a><a href="#module-8" aria-label="Module 8">8</a></div>
-  <div class="jump-more"><a href="#segment-1">Segment 1 exam</a><a href="#segment-2">Segment 2 exam</a><a href="#eoc">EOC</a><a href="back-from-break.html">Back from a break? Recaps</a></div>
-</nav>
-
-<section class="module-card" id="module-1" aria-labelledby="m1-title">
-  <div class="dba-card-number">Module 1 · DBA 1</div>
-  <h2 class="dba-card-title" id="m1-title">Reconstruction Era</h2>
-  <ol class="steps">
-    <li class="step"><span class="step-num" aria-hidden="true">1</span><div class="step-body">
-      <div class="step-label">Read</div>
-      <div class="step-title">Fill in the guided notes as you read each lesson.</div>
-      <div class="step-actions"><a class="pill" href="https://docs.google.com/document/d/1pvXrkl-1sbMmtEjiJ85tjV2kSO1XUTVSHDs5WilmLcI/edit#heading=h.trejufr61p8i" data-h="h.trejufr61p8i" target="_blank" rel="noopener">Module 1 guided notes ↗</a></div>
-      <div class="lessons"><span>Go to a lesson:</span><a href="https://docs.google.com/document/d/1pvXrkl-1sbMmtEjiJ85tjV2kSO1XUTVSHDs5WilmLcI/edit#heading=h.myl96x1n7ddp" data-h="h.myl96x1n7ddp" target="_blank" rel="noopener" aria-label="Lesson 1.01 guided notes">1.01</a><a href="https://docs.google.com/document/d/1pvXrkl-1sbMmtEjiJ85tjV2kSO1XUTVSHDs5WilmLcI/edit#heading=h.hs57dnr61eqi" data-h="h.hs57dnr61eqi" target="_blank" rel="noopener" aria-label="Lesson 1.02 guided notes">1.02</a><a href="https://docs.google.com/document/d/1pvXrkl-1sbMmtEjiJ85tjV2kSO1XUTVSHDs5WilmLcI/edit#heading=h.kiosc7ofgt58" data-h="h.kiosc7ofgt58" target="_blank" rel="noopener" aria-label="Lesson 1.03 guided notes">1.03</a><a href="https://docs.google.com/document/d/1pvXrkl-1sbMmtEjiJ85tjV2kSO1XUTVSHDs5WilmLcI/edit#heading=h.yz53hi5fqro4" data-h="h.yz53hi5fqro4" target="_blank" rel="noopener" aria-label="Lesson 1.04 guided notes">1.04</a><a href="https://docs.google.com/document/d/1pvXrkl-1sbMmtEjiJ85tjV2kSO1XUTVSHDs5WilmLcI/edit#heading=h.yvk4tof4q79u" data-h="h.yvk4tof4q79u" target="_blank" rel="noopener" aria-label="Lesson 1.05 guided notes">1.05</a><a href="https://docs.google.com/document/d/1pvXrkl-1sbMmtEjiJ85tjV2kSO1XUTVSHDs5WilmLcI/edit#heading=h.wxatc4kw7df9" data-h="h.wxatc4kw7df9" target="_blank" rel="noopener" aria-label="Lesson 1.06 guided notes">1.06</a></div>
-    </div></li>
-    <li class="step"><span class="step-num" aria-hidden="true">2</span><div class="step-body">
-      <div class="step-label">Check yourself</div>
-      <div class="step-title">Three quick questions per lesson. You'll see right away if you got it, and why. Then put the module's big events in order.</div>
-      <div class="step-actions"><a class="pill" href="quick-checks.html#m1">Module 1 Quick Checks →</a><a class="pill" href="timeline-sort.html#m1">Put Module 1 in order →</a></div>
-    </div></li>
-    <li class="step"><span class="step-num" aria-hidden="true">3</span><div class="step-body">
-      <div class="step-label">Get ready for your DBA</div>
-      <div class="step-title">Fill in the DBA Prep Guide, then start your DBA with your teacher.</div>
-      <div class="step-actions"><a class="pill" href="https://docs.google.com/document/d/1pvXrkl-1sbMmtEjiJ85tjV2kSO1XUTVSHDs5WilmLcI/edit#heading=h.liwaovvxxq5s" data-h="h.liwaovvxxq5s" target="_blank" rel="noopener">DBA Prep Guide ↗</a><button type="button" class="dba-card-cta" data-dba="1"><span class="lock-icon">🔒</span> Start DBA</button></div>
-    </div></li>
-    <li class="step"><span class="step-num" aria-hidden="true">4</span><div class="step-body">
-      <div class="step-label">Study for the module exam</div>
-      <div class="step-title">Take notes on each topic. You can use this guide during the exam.</div>
-      <div class="step-actions"><a class="pill" href="https://docs.google.com/document/d/1pvXrkl-1sbMmtEjiJ85tjV2kSO1XUTVSHDs5WilmLcI/edit#heading=h.8sgf1q5ilvo2" data-h="h.8sgf1q5ilvo2" target="_blank" rel="noopener">Module 1 exam study guide ↗</a></div>
-    </div></li>
-  </ol>
-</section>
-<section class="module-card" id="module-2" aria-labelledby="m2-title">
-  <div class="dba-card-number">Module 2 · DBA 2</div>
-  <h2 class="dba-card-title" id="m2-title">Industrial Transformation</h2>
-  <ol class="steps">
-    <li class="step"><span class="step-num" aria-hidden="true">1</span><div class="step-body">
-      <div class="step-label">Read</div>
-      <div class="step-title">Fill in the guided notes as you read each lesson.</div>
-      <div class="step-actions"><a class="pill" href="https://docs.google.com/document/d/1pvXrkl-1sbMmtEjiJ85tjV2kSO1XUTVSHDs5WilmLcI/edit#heading=h.htctbxtt2yxw" data-h="h.htctbxtt2yxw" target="_blank" rel="noopener">Module 2 guided notes ↗</a></div>
-      <div class="lessons"><span>Go to a lesson:</span><a href="https://docs.google.com/document/d/1pvXrkl-1sbMmtEjiJ85tjV2kSO1XUTVSHDs5WilmLcI/edit#heading=h.4x0wxwh1p15q" data-h="h.4x0wxwh1p15q" target="_blank" rel="noopener" aria-label="Lesson 2.01 guided notes">2.01</a><a href="https://docs.google.com/document/d/1pvXrkl-1sbMmtEjiJ85tjV2kSO1XUTVSHDs5WilmLcI/edit#heading=h.rjqqf0po1mac" data-h="h.rjqqf0po1mac" target="_blank" rel="noopener" aria-label="Lesson 2.02 guided notes">2.02</a><a href="https://docs.google.com/document/d/1pvXrkl-1sbMmtEjiJ85tjV2kSO1XUTVSHDs5WilmLcI/edit#heading=h.t186ruqvp7nm" data-h="h.t186ruqvp7nm" target="_blank" rel="noopener" aria-label="Lesson 2.03 guided notes">2.03</a><a href="https://docs.google.com/document/d/1pvXrkl-1sbMmtEjiJ85tjV2kSO1XUTVSHDs5WilmLcI/edit#heading=h.2co92q610omg" data-h="h.2co92q610omg" target="_blank" rel="noopener" aria-label="Lesson 2.04 guided notes">2.04</a><a href="https://docs.google.com/document/d/1pvXrkl-1sbMmtEjiJ85tjV2kSO1XUTVSHDs5WilmLcI/edit#heading=h.4svfcg9lah72" data-h="h.4svfcg9lah72" target="_blank" rel="noopener" aria-label="Lesson 2.05 guided notes">2.05</a><a href="https://docs.google.com/document/d/1pvXrkl-1sbMmtEjiJ85tjV2kSO1XUTVSHDs5WilmLcI/edit#heading=h.kh1j9a8yy60z" data-h="h.kh1j9a8yy60z" target="_blank" rel="noopener" aria-label="Lesson 2.06 guided notes">2.06</a><a href="https://docs.google.com/document/d/1pvXrkl-1sbMmtEjiJ85tjV2kSO1XUTVSHDs5WilmLcI/edit#heading=h.es4mvgoa1dr7" data-h="h.es4mvgoa1dr7" target="_blank" rel="noopener" aria-label="Lesson 2.07 guided notes">2.07</a></div>
-    </div></li>
-    <li class="step"><span class="step-num" aria-hidden="true">2</span><div class="step-body">
-      <div class="step-label">Check yourself</div>
-      <div class="step-title">Three quick questions per lesson. You'll see right away if you got it, and why. Then put the module's big events in order.</div>
-      <div class="step-actions"><a class="pill" href="quick-checks.html#m2">Module 2 Quick Checks →</a><a class="pill" href="timeline-sort.html#m2">Put Module 2 in order →</a></div>
-    </div></li>
-    <li class="step"><span class="step-num" aria-hidden="true">3</span><div class="step-body">
-      <div class="step-label">Get ready for your DBA</div>
-      <div class="step-title">Fill in the DBA Prep Guide, then start your DBA with your teacher.</div>
-      <div class="step-actions"><a class="pill" href="https://docs.google.com/document/d/1pvXrkl-1sbMmtEjiJ85tjV2kSO1XUTVSHDs5WilmLcI/edit#heading=h.g0vhhkvskr86" data-h="h.g0vhhkvskr86" target="_blank" rel="noopener">DBA Prep Guide ↗</a><button type="button" class="dba-card-cta" data-dba="2"><span class="lock-icon">🔒</span> Start DBA</button></div>
-    </div></li>
-    <li class="step"><span class="step-num" aria-hidden="true">4</span><div class="step-body">
-      <div class="step-label">Study for the module exam</div>
-      <div class="step-title">Take notes on each topic. You can use this guide during the exam.</div>
-      <div class="step-actions"><a class="pill" href="https://docs.google.com/document/d/1pvXrkl-1sbMmtEjiJ85tjV2kSO1XUTVSHDs5WilmLcI/edit#heading=h.ojuw6oa3udq3" data-h="h.ojuw6oa3udq3" target="_blank" rel="noopener">Module 2 exam study guide ↗</a></div>
-    </div></li>
-  </ol>
-</section>
-<section class="module-card" id="module-3" aria-labelledby="m3-title">
-  <div class="dba-card-number">Module 3 · DBA 3</div>
-  <h2 class="dba-card-title" id="m3-title">American Imperialism &amp; WWI</h2>
-  <ol class="steps">
-    <li class="step"><span class="step-num" aria-hidden="true">1</span><div class="step-body">
-      <div class="step-label">Read</div>
-      <div class="step-title">Fill in the guided notes as you read each lesson.</div>
-      <div class="step-actions"><a class="pill" href="https://docs.google.com/document/d/1pvXrkl-1sbMmtEjiJ85tjV2kSO1XUTVSHDs5WilmLcI/edit#heading=h.mockjx5f1ua1" data-h="h.mockjx5f1ua1" target="_blank" rel="noopener">Module 3 guided notes ↗</a></div>
-      <div class="lessons"><span>Go to a lesson:</span><a href="https://docs.google.com/document/d/1pvXrkl-1sbMmtEjiJ85tjV2kSO1XUTVSHDs5WilmLcI/edit#heading=h.6eavooy96g2x" data-h="h.6eavooy96g2x" target="_blank" rel="noopener" aria-label="Lesson 3.01 guided notes">3.01</a><a href="https://docs.google.com/document/d/1pvXrkl-1sbMmtEjiJ85tjV2kSO1XUTVSHDs5WilmLcI/edit#heading=h.dgves76lrk88" data-h="h.dgves76lrk88" target="_blank" rel="noopener" aria-label="Lesson 3.02 guided notes">3.02</a><a href="https://docs.google.com/document/d/1pvXrkl-1sbMmtEjiJ85tjV2kSO1XUTVSHDs5WilmLcI/edit#heading=h.dgf57qazbbu8" data-h="h.dgf57qazbbu8" target="_blank" rel="noopener" aria-label="Lesson 3.03 guided notes">3.03</a><a href="https://docs.google.com/document/d/1pvXrkl-1sbMmtEjiJ85tjV2kSO1XUTVSHDs5WilmLcI/edit#heading=h.ffvsozq23iw5" data-h="h.ffvsozq23iw5" target="_blank" rel="noopener" aria-label="Lesson 3.04 guided notes">3.04</a><a href="https://docs.google.com/document/d/1pvXrkl-1sbMmtEjiJ85tjV2kSO1XUTVSHDs5WilmLcI/edit#heading=h.9i0n9dfxecgv" data-h="h.9i0n9dfxecgv" target="_blank" rel="noopener" aria-label="Lesson 3.05 guided notes">3.05</a><a href="https://docs.google.com/document/d/1pvXrkl-1sbMmtEjiJ85tjV2kSO1XUTVSHDs5WilmLcI/edit#heading=h.rkzipesgbvwm" data-h="h.rkzipesgbvwm" target="_blank" rel="noopener" aria-label="Lesson 3.06 guided notes">3.06</a><a href="https://docs.google.com/document/d/1pvXrkl-1sbMmtEjiJ85tjV2kSO1XUTVSHDs5WilmLcI/edit#heading=h.h2o94wbw4lv1" data-h="h.h2o94wbw4lv1" target="_blank" rel="noopener" aria-label="Lesson 3.07 guided notes">3.07</a></div>
-    </div></li>
-    <li class="step"><span class="step-num" aria-hidden="true">2</span><div class="step-body">
-      <div class="step-label">Check yourself</div>
-      <div class="step-title">Three quick questions per lesson. You'll see right away if you got it, and why. Then put the module's big events in order.</div>
-      <div class="step-actions"><a class="pill" href="quick-checks.html#m3">Module 3 Quick Checks →</a><a class="pill" href="timeline-sort.html#m3">Put Module 3 in order →</a></div>
-    </div></li>
-    <li class="step"><span class="step-num" aria-hidden="true">3</span><div class="step-body">
-      <div class="step-label">Get ready for your DBA</div>
-      <div class="step-title">Fill in the DBA Prep Guide, then start your DBA with your teacher.</div>
-      <div class="step-actions"><a class="pill" href="https://docs.google.com/document/d/1pvXrkl-1sbMmtEjiJ85tjV2kSO1XUTVSHDs5WilmLcI/edit#heading=h.nvpger8pw83p" data-h="h.nvpger8pw83p" target="_blank" rel="noopener">DBA Prep Guide ↗</a><button type="button" class="dba-card-cta" data-dba="3"><span class="lock-icon">🔒</span> Start DBA</button></div>
-    </div></li>
-    <li class="step"><span class="step-num" aria-hidden="true">4</span><div class="step-body">
-      <div class="step-label">Study for the module exam</div>
-      <div class="step-title">Take notes on each topic. You can use this guide during the exam.</div>
-      <div class="step-actions"><a class="pill" href="https://docs.google.com/document/d/1pvXrkl-1sbMmtEjiJ85tjV2kSO1XUTVSHDs5WilmLcI/edit#heading=h.w96t1j5ecabj" data-h="h.w96t1j5ecabj" target="_blank" rel="noopener">Module 3 exam study guide ↗</a></div>
-    </div></li>
-  </ol>
-</section>
-<section class="module-card" id="module-4" aria-labelledby="m4-title">
-  <div class="dba-card-number">Module 4 · DBA 4</div>
-  <h2 class="dba-card-title" id="m4-title">The 1920s &amp; Great Depression</h2>
-  <ol class="steps">
-    <li class="step"><span class="step-num" aria-hidden="true">1</span><div class="step-body">
-      <div class="step-label">Read</div>
-      <div class="step-title">Fill in the guided notes as you read each lesson.</div>
-      <div class="step-actions"><a class="pill" href="https://docs.google.com/document/d/1pvXrkl-1sbMmtEjiJ85tjV2kSO1XUTVSHDs5WilmLcI/edit#heading=h.q7kb4bndlbi3" data-h="h.q7kb4bndlbi3" target="_blank" rel="noopener">Module 4 guided notes ↗</a></div>
-      <div class="lessons"><span>Go to a lesson:</span><a href="https://docs.google.com/document/d/1pvXrkl-1sbMmtEjiJ85tjV2kSO1XUTVSHDs5WilmLcI/edit#heading=h.1um8tg5amwxp" data-h="h.1um8tg5amwxp" target="_blank" rel="noopener" aria-label="Lesson 4.01 guided notes">4.01</a><a href="https://docs.google.com/document/d/1pvXrkl-1sbMmtEjiJ85tjV2kSO1XUTVSHDs5WilmLcI/edit#heading=h.vd6a21l7jxe4" data-h="h.vd6a21l7jxe4" target="_blank" rel="noopener" aria-label="Lesson 4.02 guided notes">4.02</a><a href="https://docs.google.com/document/d/1pvXrkl-1sbMmtEjiJ85tjV2kSO1XUTVSHDs5WilmLcI/edit#heading=h.ay54ccgxzsal" data-h="h.ay54ccgxzsal" target="_blank" rel="noopener" aria-label="Lesson 4.03 guided notes">4.03</a><a href="https://docs.google.com/document/d/1pvXrkl-1sbMmtEjiJ85tjV2kSO1XUTVSHDs5WilmLcI/edit#heading=h.g104lb59lu0u" data-h="h.g104lb59lu0u" target="_blank" rel="noopener" aria-label="Lesson 4.04 guided notes">4.04</a><a href="https://docs.google.com/document/d/1pvXrkl-1sbMmtEjiJ85tjV2kSO1XUTVSHDs5WilmLcI/edit#heading=h.sewn876l8zt5" data-h="h.sewn876l8zt5" target="_blank" rel="noopener" aria-label="Lesson 4.05 guided notes">4.05</a><a href="https://docs.google.com/document/d/1pvXrkl-1sbMmtEjiJ85tjV2kSO1XUTVSHDs5WilmLcI/edit#heading=h.pnpo54es2m1v" data-h="h.pnpo54es2m1v" target="_blank" rel="noopener" aria-label="Lesson 4.06 guided notes">4.06</a></div>
-    </div></li>
-    <li class="step"><span class="step-num" aria-hidden="true">2</span><div class="step-body">
-      <div class="step-label">Check yourself</div>
-      <div class="step-title">Three quick questions per lesson. You'll see right away if you got it, and why. Then put the module's big events in order.</div>
-      <div class="step-actions"><a class="pill" href="quick-checks.html#m4">Module 4 Quick Checks →</a><a class="pill" href="timeline-sort.html#m4">Put Module 4 in order →</a></div>
-    </div></li>
-    <li class="step"><span class="step-num" aria-hidden="true">3</span><div class="step-body">
-      <div class="step-label">Get ready for your DBA</div>
-      <div class="step-title">Fill in the DBA Prep Guide, then start your DBA with your teacher.</div>
-      <div class="step-actions"><a class="pill" href="https://docs.google.com/document/d/1pvXrkl-1sbMmtEjiJ85tjV2kSO1XUTVSHDs5WilmLcI/edit#heading=h.ivr59bezmhr5" data-h="h.ivr59bezmhr5" target="_blank" rel="noopener">DBA Prep Guide ↗</a><button type="button" class="dba-card-cta" data-dba="4"><span class="lock-icon">🔒</span> Start DBA</button></div>
-    </div></li>
-    <li class="step"><span class="step-num" aria-hidden="true">4</span><div class="step-body">
-      <div class="step-label">Study for the module exam</div>
-      <div class="step-title">Take notes on each topic. You can use this guide during the exam.</div>
-      <div class="step-actions"><a class="pill" href="https://docs.google.com/document/d/1pvXrkl-1sbMmtEjiJ85tjV2kSO1XUTVSHDs5WilmLcI/edit#heading=h.2hcsii9d0krm" data-h="h.2hcsii9d0krm" target="_blank" rel="noopener">Module 4 exam study guide ↗</a></div>
-    </div></li>
-  </ol>
-</section>
-
-<section class="milestone" id="segment-1" aria-labelledby="seg1-title">
-  <div class="hub-eyebrow">After Module 4</div>
-  <h2 class="hub-title" id="seg1-title">Segment 1 Exam (Modules 1–4)</h2>
-  <p>Review everything from Modules 1–4 with the segment study guide, then try a practice test (choose “Segment 1”).</p>
-  <div class="step-actions"><a class="pill" href="https://docs.google.com/document/d/1pvXrkl-1sbMmtEjiJ85tjV2kSO1XUTVSHDs5WilmLcI/edit#heading=h.m70dbmkzrie3" data-h="h.m70dbmkzrie3" target="_blank" rel="noopener">Segment 1 study guide ↗</a><a class="pill" href="eoc-practice-test.html">Practice test →</a></div>
-</section>
-
-<section class="module-card" id="module-5" aria-labelledby="m5-title">
-  <div class="dba-card-number">Module 5 · DBA 5</div>
-  <h2 class="dba-card-title" id="m5-title">World War II &amp; the Atomic Age</h2>
-  <ol class="steps">
-    <li class="step"><span class="step-num" aria-hidden="true">1</span><div class="step-body">
-      <div class="step-label">Read</div>
-      <div class="step-title">Fill in the guided notes as you read each lesson.</div>
-      <div class="step-actions"><a class="pill" href="https://docs.google.com/document/d/1pvXrkl-1sbMmtEjiJ85tjV2kSO1XUTVSHDs5WilmLcI/edit#heading=h.ogok301yjftt" data-h="h.ogok301yjftt" target="_blank" rel="noopener">Module 5 guided notes ↗</a></div>
-      <div class="lessons"><span>Go to a lesson:</span><a href="https://docs.google.com/document/d/1pvXrkl-1sbMmtEjiJ85tjV2kSO1XUTVSHDs5WilmLcI/edit#heading=h.skpun0qcq9a4" data-h="h.skpun0qcq9a4" target="_blank" rel="noopener" aria-label="Lesson 5.01 guided notes">5.01</a><a href="https://docs.google.com/document/d/1pvXrkl-1sbMmtEjiJ85tjV2kSO1XUTVSHDs5WilmLcI/edit#heading=h.albttkmqqxdq" data-h="h.albttkmqqxdq" target="_blank" rel="noopener" aria-label="Lesson 5.02 guided notes">5.02</a><a href="https://docs.google.com/document/d/1pvXrkl-1sbMmtEjiJ85tjV2kSO1XUTVSHDs5WilmLcI/edit#heading=h.p7pgvc6j1j9" data-h="h.p7pgvc6j1j9" target="_blank" rel="noopener" aria-label="Lesson 5.03 guided notes">5.03</a><a href="https://docs.google.com/document/d/1pvXrkl-1sbMmtEjiJ85tjV2kSO1XUTVSHDs5WilmLcI/edit#heading=h.um9paac6s026" data-h="h.um9paac6s026" target="_blank" rel="noopener" aria-label="Lesson 5.04 guided notes">5.04</a><a href="https://docs.google.com/document/d/1pvXrkl-1sbMmtEjiJ85tjV2kSO1XUTVSHDs5WilmLcI/edit#heading=h.9yj87k6h0pkp" data-h="h.9yj87k6h0pkp" target="_blank" rel="noopener" aria-label="Lesson 5.05 guided notes">5.05</a><a href="https://docs.google.com/document/d/1pvXrkl-1sbMmtEjiJ85tjV2kSO1XUTVSHDs5WilmLcI/edit#heading=h.u8gh8ghf975" data-h="h.u8gh8ghf975" target="_blank" rel="noopener" aria-label="Lesson 5.06 guided notes">5.06</a></div>
-    </div></li>
-    <li class="step"><span class="step-num" aria-hidden="true">2</span><div class="step-body">
-      <div class="step-label">Check yourself</div>
-      <div class="step-title">Three quick questions per lesson. You'll see right away if you got it, and why. Then put the module's big events in order.</div>
-      <div class="step-actions"><a class="pill" href="quick-checks.html#m5">Module 5 Quick Checks →</a><a class="pill" href="timeline-sort.html#m5">Put Module 5 in order →</a></div>
-    </div></li>
-    <li class="step"><span class="step-num" aria-hidden="true">3</span><div class="step-body">
-      <div class="step-label">Get ready for your DBA</div>
-      <div class="step-title">Fill in the DBA Prep Guide, then start your DBA with your teacher.</div>
-      <div class="step-actions"><a class="pill" href="https://docs.google.com/document/d/1pvXrkl-1sbMmtEjiJ85tjV2kSO1XUTVSHDs5WilmLcI/edit#heading=h.4rqndc8fgokw" data-h="h.4rqndc8fgokw" target="_blank" rel="noopener">DBA Prep Guide ↗</a><button type="button" class="dba-card-cta" data-dba="5"><span class="lock-icon">🔒</span> Start DBA</button></div>
-    </div></li>
-    <li class="step"><span class="step-num" aria-hidden="true">4</span><div class="step-body">
-      <div class="step-label">Study for the module exam</div>
-      <div class="step-title">Take notes on each topic. You can use this guide during the exam.</div>
-      <div class="step-actions"><a class="pill" href="https://docs.google.com/document/d/1pvXrkl-1sbMmtEjiJ85tjV2kSO1XUTVSHDs5WilmLcI/edit#heading=h.3ue5ftr8gh3a" data-h="h.3ue5ftr8gh3a" target="_blank" rel="noopener">Module 5 exam study guide ↗</a></div>
-    </div></li>
-  </ol>
-</section>
-<section class="module-card" id="module-6" aria-labelledby="m6-title">
-  <div class="dba-card-number">Module 6 · DBA 6</div>
-  <h2 class="dba-card-title" id="m6-title">The Cold War</h2>
-  <ol class="steps">
-    <li class="step"><span class="step-num" aria-hidden="true">1</span><div class="step-body">
-      <div class="step-label">Read</div>
-      <div class="step-title">Fill in the guided notes as you read each lesson.</div>
-      <div class="step-actions"><a class="pill" href="https://docs.google.com/document/d/1pvXrkl-1sbMmtEjiJ85tjV2kSO1XUTVSHDs5WilmLcI/edit#heading=h.kyhb9dtttt5d" data-h="h.kyhb9dtttt5d" target="_blank" rel="noopener">Module 6 guided notes ↗</a></div>
-      <div class="lessons"><span>Go to a lesson:</span><a href="https://docs.google.com/document/d/1pvXrkl-1sbMmtEjiJ85tjV2kSO1XUTVSHDs5WilmLcI/edit#heading=h.mzrcaythprlp" data-h="h.mzrcaythprlp" target="_blank" rel="noopener" aria-label="Lesson 6.01 guided notes">6.01</a><a href="https://docs.google.com/document/d/1pvXrkl-1sbMmtEjiJ85tjV2kSO1XUTVSHDs5WilmLcI/edit#heading=h.2ohh6g7q5cg" data-h="h.2ohh6g7q5cg" target="_blank" rel="noopener" aria-label="Lesson 6.02 guided notes">6.02</a><a href="https://docs.google.com/document/d/1pvXrkl-1sbMmtEjiJ85tjV2kSO1XUTVSHDs5WilmLcI/edit#heading=h.qgba5xqin32d" data-h="h.qgba5xqin32d" target="_blank" rel="noopener" aria-label="Lesson 6.03 guided notes">6.03</a><a href="https://docs.google.com/document/d/1pvXrkl-1sbMmtEjiJ85tjV2kSO1XUTVSHDs5WilmLcI/edit#heading=h.r62byo6px48e" data-h="h.r62byo6px48e" target="_blank" rel="noopener" aria-label="Lesson 6.04 guided notes">6.04</a><a href="https://docs.google.com/document/d/1pvXrkl-1sbMmtEjiJ85tjV2kSO1XUTVSHDs5WilmLcI/edit#heading=h.3wpiss8tzljd" data-h="h.3wpiss8tzljd" target="_blank" rel="noopener" aria-label="Lesson 6.05 guided notes">6.05</a><a href="https://docs.google.com/document/d/1pvXrkl-1sbMmtEjiJ85tjV2kSO1XUTVSHDs5WilmLcI/edit#heading=h.nl9cz7m090a3" data-h="h.nl9cz7m090a3" target="_blank" rel="noopener" aria-label="Lesson 6.06 guided notes">6.06</a><a href="https://docs.google.com/document/d/1pvXrkl-1sbMmtEjiJ85tjV2kSO1XUTVSHDs5WilmLcI/edit#heading=h.sjtzsib0r5q5" data-h="h.sjtzsib0r5q5" target="_blank" rel="noopener" aria-label="Lesson 6.07 guided notes">6.07</a></div>
-    </div></li>
-    <li class="step"><span class="step-num" aria-hidden="true">2</span><div class="step-body">
-      <div class="step-label">Check yourself</div>
-      <div class="step-title">Three quick questions per lesson. You'll see right away if you got it, and why. Then put the module's big events in order.</div>
-      <div class="step-actions"><a class="pill" href="quick-checks.html#m6">Module 6 Quick Checks →</a><a class="pill" href="timeline-sort.html#m6">Put Module 6 in order →</a></div>
-    </div></li>
-    <li class="step"><span class="step-num" aria-hidden="true">3</span><div class="step-body">
-      <div class="step-label">Get ready for your DBA</div>
-      <div class="step-title">Fill in the DBA Prep Guide, then start your DBA with your teacher.</div>
-      <div class="step-actions"><a class="pill" href="https://docs.google.com/document/d/1pvXrkl-1sbMmtEjiJ85tjV2kSO1XUTVSHDs5WilmLcI/edit#heading=h.qqlxro9n0lzl" data-h="h.qqlxro9n0lzl" target="_blank" rel="noopener">DBA Prep Guide ↗</a><button type="button" class="dba-card-cta" data-dba="6"><span class="lock-icon">🔒</span> Start DBA</button></div>
-    </div></li>
-    <li class="step"><span class="step-num" aria-hidden="true">4</span><div class="step-body">
-      <div class="step-label">Study for the module exam</div>
-      <div class="step-title">Take notes on each topic. You can use this guide during the exam.</div>
-      <div class="step-actions"><a class="pill" href="https://docs.google.com/document/d/1pvXrkl-1sbMmtEjiJ85tjV2kSO1XUTVSHDs5WilmLcI/edit#heading=h.8fyzfpvqxpsz" data-h="h.8fyzfpvqxpsz" target="_blank" rel="noopener">Module 6 exam study guide ↗</a></div>
-    </div></li>
-  </ol>
-</section>
-<section class="module-card" id="module-7" aria-labelledby="m7-title">
-  <div class="dba-card-number">Module 7 · DBA 7</div>
-  <h2 class="dba-card-title" id="m7-title">Civil Rights &amp; the Great Society</h2>
-  <ol class="steps">
-    <li class="step"><span class="step-num" aria-hidden="true">1</span><div class="step-body">
-      <div class="step-label">Read</div>
-      <div class="step-title">Fill in the guided notes as you read each lesson.</div>
-      <div class="step-actions"><a class="pill" href="https://docs.google.com/document/d/1pvXrkl-1sbMmtEjiJ85tjV2kSO1XUTVSHDs5WilmLcI/edit#heading=h.jfj8dag0qdap" data-h="h.jfj8dag0qdap" target="_blank" rel="noopener">Module 7 guided notes ↗</a></div>
-      <div class="lessons"><span>Go to a lesson:</span><a href="https://docs.google.com/document/d/1pvXrkl-1sbMmtEjiJ85tjV2kSO1XUTVSHDs5WilmLcI/edit#heading=h.h3ubds2u2b3d" data-h="h.h3ubds2u2b3d" target="_blank" rel="noopener" aria-label="Lesson 7.01 guided notes">7.01</a><a href="https://docs.google.com/document/d/1pvXrkl-1sbMmtEjiJ85tjV2kSO1XUTVSHDs5WilmLcI/edit#heading=h.9zkv35ck22st" data-h="h.9zkv35ck22st" target="_blank" rel="noopener" aria-label="Lesson 7.02 guided notes">7.02</a><a href="https://docs.google.com/document/d/1pvXrkl-1sbMmtEjiJ85tjV2kSO1XUTVSHDs5WilmLcI/edit#heading=h.wvrw2pol7trz" data-h="h.wvrw2pol7trz" target="_blank" rel="noopener" aria-label="Lesson 7.03 guided notes">7.03</a><a href="https://docs.google.com/document/d/1pvXrkl-1sbMmtEjiJ85tjV2kSO1XUTVSHDs5WilmLcI/edit#heading=h.fi339nvcbmra" data-h="h.fi339nvcbmra" target="_blank" rel="noopener" aria-label="Lesson 7.04 guided notes">7.04</a></div>
-    </div></li>
-    <li class="step"><span class="step-num" aria-hidden="true">2</span><div class="step-body">
-      <div class="step-label">Check yourself</div>
-      <div class="step-title">Three quick questions per lesson. You'll see right away if you got it, and why. Then put the module's big events in order.</div>
-      <div class="step-actions"><a class="pill" href="quick-checks.html#m7">Module 7 Quick Checks →</a><a class="pill" href="timeline-sort.html#m7">Put Module 7 in order →</a></div>
-    </div></li>
-    <li class="step"><span class="step-num" aria-hidden="true">3</span><div class="step-body">
-      <div class="step-label">Get ready for your DBA</div>
-      <div class="step-title">Fill in the DBA Prep Guide, then start your DBA with your teacher.</div>
-      <div class="step-actions"><a class="pill" href="https://docs.google.com/document/d/1pvXrkl-1sbMmtEjiJ85tjV2kSO1XUTVSHDs5WilmLcI/edit#heading=h.kdgzquyubdm6" data-h="h.kdgzquyubdm6" target="_blank" rel="noopener">DBA Prep Guide ↗</a><button type="button" class="dba-card-cta" data-dba="7"><span class="lock-icon">🔒</span> Start DBA</button></div>
-    </div></li>
-    <li class="step"><span class="step-num" aria-hidden="true">4</span><div class="step-body">
-      <div class="step-label">Study for the module exam</div>
-      <div class="step-title">Take notes on each topic. You can use this guide during the exam.</div>
-      <div class="step-actions"><a class="pill" href="https://docs.google.com/document/d/1pvXrkl-1sbMmtEjiJ85tjV2kSO1XUTVSHDs5WilmLcI/edit#heading=h.qxmthd7mairf" data-h="h.qxmthd7mairf" target="_blank" rel="noopener">Module 7 exam study guide ↗</a></div>
-    </div></li>
-  </ol>
-</section>
-<section class="module-card" id="module-8" aria-labelledby="m8-title">
-  <div class="dba-card-number">Module 8 · DBA 8</div>
-  <h2 class="dba-card-title" id="m8-title">Modern America</h2>
-  <ol class="steps">
-    <li class="step"><span class="step-num" aria-hidden="true">1</span><div class="step-body">
-      <div class="step-label">Read</div>
-      <div class="step-title">Fill in the guided notes as you read each lesson.</div>
-      <div class="step-actions"><a class="pill" href="https://docs.google.com/document/d/1pvXrkl-1sbMmtEjiJ85tjV2kSO1XUTVSHDs5WilmLcI/edit#heading=h.bztdy3e2mg6p" data-h="h.bztdy3e2mg6p" target="_blank" rel="noopener">Module 8 guided notes ↗</a></div>
-      <div class="lessons"><span>Go to a lesson:</span><a href="https://docs.google.com/document/d/1pvXrkl-1sbMmtEjiJ85tjV2kSO1XUTVSHDs5WilmLcI/edit#heading=h.ds75ztramk1c" data-h="h.ds75ztramk1c" target="_blank" rel="noopener" aria-label="Lesson 8.01 guided notes">8.01</a><a href="https://docs.google.com/document/d/1pvXrkl-1sbMmtEjiJ85tjV2kSO1XUTVSHDs5WilmLcI/edit#heading=h.pfna84ewf0v1" data-h="h.pfna84ewf0v1" target="_blank" rel="noopener" aria-label="Lesson 8.02 guided notes">8.02</a><a href="https://docs.google.com/document/d/1pvXrkl-1sbMmtEjiJ85tjV2kSO1XUTVSHDs5WilmLcI/edit#heading=h.46k29ghdzhle" data-h="h.46k29ghdzhle" target="_blank" rel="noopener" aria-label="Lesson 8.03 guided notes">8.03</a><a href="https://docs.google.com/document/d/1pvXrkl-1sbMmtEjiJ85tjV2kSO1XUTVSHDs5WilmLcI/edit#heading=h.a65ik4tdm77e" data-h="h.a65ik4tdm77e" target="_blank" rel="noopener" aria-label="Lesson 8.04 guided notes">8.04</a></div>
-    </div></li>
-    <li class="step"><span class="step-num" aria-hidden="true">2</span><div class="step-body">
-      <div class="step-label">Check yourself</div>
-      <div class="step-title">Three quick questions per lesson. You'll see right away if you got it, and why. Then put the module's big events in order.</div>
-      <div class="step-actions"><a class="pill" href="quick-checks.html#m8">Module 8 Quick Checks →</a><a class="pill" href="timeline-sort.html#m8">Put Module 8 in order →</a></div>
-    </div></li>
-    <li class="step"><span class="step-num" aria-hidden="true">3</span><div class="step-body">
-      <div class="step-label">Get ready for your DBA</div>
-      <div class="step-title">Fill in the DBA Prep Guide, then start your DBA with your teacher.</div>
-      <div class="step-actions"><a class="pill" href="https://docs.google.com/document/d/1pvXrkl-1sbMmtEjiJ85tjV2kSO1XUTVSHDs5WilmLcI/edit#heading=h.ghtkxwobrvur" data-h="h.ghtkxwobrvur" target="_blank" rel="noopener">DBA Prep Guide ↗</a><button type="button" class="dba-card-cta" data-dba="8"><span class="lock-icon">🔒</span> Start DBA</button></div>
-    </div></li>
-    <li class="step"><span class="step-num" aria-hidden="true">4</span><div class="step-body">
-      <div class="step-label">Study for the module exam</div>
-      <div class="step-title">Take notes on each topic. You can use this guide during the exam.</div>
-      <div class="step-actions"><a class="pill" href="https://docs.google.com/document/d/1pvXrkl-1sbMmtEjiJ85tjV2kSO1XUTVSHDs5WilmLcI/edit#heading=h.82x618lxw06a" data-h="h.82x618lxw06a" target="_blank" rel="noopener">Module 8 exam study guide ↗</a></div>
-    </div></li>
-  </ol>
-</section>
-
-<section class="milestone" id="segment-2" aria-labelledby="seg2-title">
-  <div class="hub-eyebrow">After Module 8</div>
-  <h2 class="hub-title" id="seg2-title">Segment 2 Exam (Modules 5–8)</h2>
-  <p>Review everything from Modules 5–8 with the segment study guide, then try a practice test (choose “Segment 2”).</p>
-  <div class="step-actions"><a class="pill" href="https://docs.google.com/document/d/1pvXrkl-1sbMmtEjiJ85tjV2kSO1XUTVSHDs5WilmLcI/edit#heading=h.3oydikyni8k" data-h="h.3oydikyni8k" target="_blank" rel="noopener">Segment 2 study guide ↗</a><a class="pill" href="eoc-practice-test.html">Practice test →</a></div>
-</section>
-
-<section class="milestone" id="eoc" aria-labelledby="eoc-title">
-  <div class="hub-eyebrow">End of course</div>
-  <h2 class="hub-title" id="eoc-title">U.S. History EOC Exam</h2>
-  <p>Take a full 60-question practice EOC or a 30-question half test. You'll see your score, the benchmarks to review, and why each answer is right.</p>
-  <div class="step-actions"><a class="pill solid" href="eoc-practice-test.html">EOC Practice Test →</a><a class="pill" href="quick-checks.html">All Quick Checks →</a></div>
-</section>
 
 <footer>Copyright 2025. US History.</footer>
 </div>
@@ -925,7 +678,6 @@ function setFontSize(size) {
     // Read the labels off the card itself so edited wording carries into the
     // prompt; fall back to the lookup tables if a card is missing them.
     var card = document.querySelector('[data-dba="' + currentDba + '"]');
-    card = card && (card.closest('.module-card') || card);
     var cardEyebrow = card && card.querySelector('.dba-card-number');
     var cardTitle   = card && card.querySelector('.dba-card-title');
     eyebrow.textContent = (cardEyebrow ? cardEyebrow.textContent : EYEBROWS[currentDba]) || '';
@@ -1208,17 +960,7 @@ var wordEdit = (function () {
 </script>
 
 <script>
-/* Google's phone view ignores desktop section links, so phones get /mobilebasic#heading-id instead. */
-(function () {
-  var phone = window.matchMedia('(max-width: 700px)').matches || /iPhone|iPod|Android.+Mobile/.test(navigator.userAgent);
-  if (!phone) return;
-  var base = 'https://docs.google.com/document/d/1pvXrkl-1sbMmtEjiJ85tjV2kSO1XUTVSHDs5WilmLcI/mobilebasic';
-  document.querySelectorAll('a[data-h]').forEach(function (a) { a.href = base + '#' + a.getAttribute('data-h'); });
-  var v = document.querySelector('a[data-view-all]'); if (v) v.href = base;
-})();
-</script>
-<script>
-document.getElementById('to-classic').addEventListener('click', function () { try { localStorage.setItem('site-view', 'classic'); } catch (e) {} });
-try { localStorage.setItem('site-view', 'hub'); } catch (e) {}
+/* The classic/hub switch is gone (2026-12-10); clear the old saved choice. */
+try { localStorage.removeItem('site-view'); } catch (e) {}
 </script>
 </body></html>
